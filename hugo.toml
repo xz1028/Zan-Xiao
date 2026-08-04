@@ -1,0 +1,37 @@
+baseURL = 'https://yourusername.netlify.app/'
+languageCode = 'en-us'
+title = 'Your Name - PhD Applicant'
+theme = 'ananke'
+
+[params]
+  author = 'Your Name'
+  description = 'PhD Applicant in [Your Field] | Research in [Your Research Area]'
+  featured_image = '/images/hero.jpg'
+  show_reading_time = true
+
+[menu]
+  [[menu.main]]
+    identifier = "about"
+    name = "About"
+    url = "/#about"
+    weight = 10
+  [[menu.main]]
+    identifier = "research"
+    name = "Research"
+    url = "/#research"
+    weight = 20
+  [[menu.main]]
+    identifier = "publications"
+    name = "Publications"
+    url = "/#publications"
+    weight = 30
+  [[menu.main]]
+    identifier = "contact"
+    name = "Contact"
+    url = "/#contact"
+    weight = 40
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
