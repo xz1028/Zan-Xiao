@@ -49,7 +49,7 @@ pnpm dev
 
 `src/features/doc/content/blog/*.mdx` 和其他旧数据入口仍服务部分既有内容工具；修改它们不等于修改当前双语页面正文。维护时先查看当前页面的实际 import，避免两套数据不同步。未确认日期、指标、链接与论文状态应留空或明确标记，不能补造。
 
-英文 PDF 交付目标为 `public/ZX-CV.pdf`；本轮联系与 PDF 阶段负责复制用户原文件、统一下载配置并核对哈希，其实际完成情况以阶段验证记录为准。
+英文简历已替换为 `public/ZX-CV.pdf`，与用户提供的更新版 PDF 字节一致。所有活动下载入口已更新，旧 DOCX 已从工作树移除；基础版 Git 历史保留。下载配置见 `src/config/contact.ts`。
 
 调整 ZX 几何后，执行 `node scripts/generate-zx-icons.mjs` 可重新生成 favicon、Apple touch icon、应用图标与 maskable 图标。脚本读取同一 `GLYPH_PATH` 并用项目已有的 sharp 栅格化，OG 路由直接导入该几何。
 
@@ -70,5 +70,13 @@ pnpm check-types
 ## 迭代记录
 
 - 阶段 A 基线：`68f9523c76049035764a0bd5437f40ce50885d4f`；该阶段实际验证为 58 项测试与生产构建通过。
-- B1 双语基础提交：`d963394`。后续主题、内容、品牌、PDF、可用性和动效逐项实施与验证；不以历史计划代替验收。
-- 设计与实施范围见 [设计说明](docs/superpowers/specs/2026-12-03-zx-ai-ee-design.md)、[实施计划](docs/superpowers/plans/2026-12-03-zx-implementation.md) 和 [阶段规划](docs/iteration-plan.md)。最终提交与完整检查结果由本轮交付记录补充。
+- B1–B8：双语、三主题、内容与论文状态、巨大 ZX、公开品牌、PDF 与联系、可用性、动效已分主题提交。具体版本和验收证据见 [实际阶段记录](docs/iteration-results.md)。
+- 设计与实施范围见 [设计说明](docs/superpowers/specs/2026-12-03-zx-ai-ee-design.md)、[实施计划](docs/superpowers/plans/2026-12-03-zx-implementation.md) 和 [阶段规划](docs/iteration-plan.md)。CI 配置覆盖 main 推送和 PR；本地检查与远端实际运行结果分开记录。
+
+## 偏好与渲染
+
+语言 URL 优先，其次为保存的选择与浏览器语言。选择写入 localStorage 和 Cookie；Cookie 不可用时，无前缀跳转后的客户端恢复仍可读取本地选择。localStorage 不可用时保留 URL 和浏览器语言回退。
+
+共享根布局为 HTML lang 读取 Proxy 传入的语言头，因此公开 HTML 使用按请求服务端渲染。字典正文直接存在于服务端响应中；本轮没有把它标成静态生成。
+
+三主题复用 next-themes，默认 system。Motion 全局遵循系统减少动画偏好，滚动 reveal 只应用到屏幕外内容；没有 JavaScript 时正文直接可见。未配置的外部统计不参与首页渲染，字体沿用本地可用资源。

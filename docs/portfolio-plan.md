@@ -14,21 +14,21 @@
 
 ## 内容模型
 
-| 字段 | 用途与约束 |
-|---|---|
-| id / slug | 稳定标识，不随语言切换 |
-| title / summary / problem | 中英内容字典，说明任务与边界 |
-| categories / methods | 真实方法标签，区分优化、统计与深度学习 |
-| role / contributions | 本人职责、团队分工和具体动作 |
-| period / status | 原始日期精度和真实完成状态，不补未知月份 |
-| context / constraints | 数据、资源和任务约束；不能公开的内容不填实值 |
-| approach / alternatives | 方案、选择原因、未采用方案 |
-| evidence | 代码/论文/截图/实验记录等可访问来源，注明验证时间和口径 |
-| outcomes / limitations | 已验证结果、适用范围与尚未验证内容 |
-| publicationIds / awardIds | 关联真实论文与奖项，防止奖项挂错项目 |
-| media | 经本人确认后的可选封面/视频/文字转录；默认不发布 |
-| source / demo | 真实仓库与演示地址，无地址时隐藏，不造占位外链 |
-| featured / order | 首页精选和显示顺序，与时间排序分开 |
+| 字段                      | 用途与约束                                              |
+| ------------------------- | ------------------------------------------------------- |
+| id / slug                 | 稳定标识，不随语言切换                                  |
+| title / summary / problem | 中英内容字典，说明任务与边界                            |
+| categories / methods      | 真实方法标签，区分优化、统计与深度学习                  |
+| role / contributions      | 本人职责、团队分工和具体动作                            |
+| period / status           | 原始日期精度和真实完成状态，不补未知月份                |
+| context / constraints     | 数据、资源和任务约束；不能公开的内容不填实值            |
+| approach / alternatives   | 方案、选择原因、未采用方案                              |
+| evidence                  | 代码/论文/截图/实验记录等可访问来源，注明验证时间和口径 |
+| outcomes / limitations    | 已验证结果、适用范围与尚未验证内容                      |
+| publicationIds / awardIds | 关联真实论文与奖项，防止奖项挂错项目                    |
+| media                     | 经本人确认后的可选封面/视频/文字转录；默认不发布        |
+| source / demo             | 真实仓库与演示地址，无地址时隐藏，不造占位外链          |
+| featured / order          | 首页精选和显示顺序，与时间排序分开                      |
 
 没有真实指标时，展示已有实验、测试或交付物，不写假精度、假吞吐量、假用户规模。203项测试属于工程验证，12个合成案例属于评测输入范围，均不能替代真实匹配质量。
 
