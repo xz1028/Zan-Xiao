@@ -1,10 +1,8 @@
-import { readFile } from "node:fs/promises"
-import { join } from "node:path"
 import { NextResponse } from "next/server"
 import { decodeEmail, decodePhoneNumber } from "@/utils/string"
-import sharp from "sharp"
 import VCard from "vcard-creator"
 
+import { SOCIAL } from "@/features/portfolio/data/social-links"
 import { USER } from "@/features/portfolio/data/user"
 
 export const revalidate = false
@@ -18,9 +16,7 @@ export async function GET() {
   // rather than emitted empty.
   card.addName(USER.lastName, USER.firstName)
 
-  if (USER.website) {
-    card.addURL(USER.website)
-  }
+  card.addURL(SOCIAL.github.href)
 
   if (USER.phoneNumberB64) {
     card.addPhoneNumber(decodePhoneNumber(USER.phoneNumberB64))
@@ -32,11 +28,6 @@ export async function GET() {
 
   if (USER.emailB64) {
     card.addEmail(decodeEmail(USER.emailB64))
-  }
-
-  const photo = await getVCardPhoto(USER.avatar)
-  if (photo) {
-    card.addPhoto(photo.image, photo.mime)
   }
 
   if (USER.jobs.length > 0) {
@@ -51,63 +42,4 @@ export async function GET() {
       "Content-Disposition": `attachment; filename=${USER.username}-vcard.vcf`,
     },
   })
-}
-
-async function getVCardPhoto(url: string) {
-  try {
-    const buffer = await readImage(url)
-
-    if (!buffer || buffer.length === 0) {
-      return null
-    }
-
-    const jpegBuffer = await convertImageToJpeg(buffer)
-
-    return {
-      image: jpegBuffer.toString("base64"),
-      mime: "jpeg",
-    }
-  } catch {
-    return null
-  }
-}
-
-/**
- * The avatar is served from `public/`, so at build time there is no origin to
- * fetch it from — read it off disk instead. Absolute URLs still go over HTTP.
- */
-async function readImage(url: string): Promise<Buffer | null> {
-  if (url.startsWith("/")) {
-    return readFile(join(process.cwd(), "public", url))
-  }
-
-  const res = await fetch(url)
-
-  if (!res.ok) {
-    return null
-  }
-
-  const contentType = res.headers.get("Content-Type") || ""
-  if (!contentType.startsWith("image/")) {
-    return null
-  }
-
-  return Buffer.from(await res.arrayBuffer())
-}
-
-async function convertImageToJpeg(imageBuffer: Buffer): Promise<Buffer> {
-  try {
-    const jpegBuffer = await sharp(imageBuffer)
-      .jpeg({
-        quality: 90,
-        progressive: true,
-        mozjpeg: true,
-      })
-      .toBuffer()
-
-    return jpegBuffer
-  } catch (error) {
-    console.error("Error converting image to JPEG:", error)
-    throw error
-  }
 }

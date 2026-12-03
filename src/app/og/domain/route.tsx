@@ -2,6 +2,8 @@ import { readFileSync } from "node:fs"
 import { join } from "node:path"
 import { ImageResponse } from "next/og"
 
+import { GLYPH_PATH } from "@/features/portfolio/components/anx-mark-solid-geometry"
+
 import { clampParam } from "../params"
 
 const geistMedium = readFileSync(
@@ -15,8 +17,7 @@ const geistSemiBold = readFileSync(
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url)
 
-  const domain = clampParam(searchParams.get("domain"), 120)
-  const isForSale = searchParams.get("sale") === "true"
+  const title = clampParam(searchParams.get("domain"), 120, "Zan Xiao · ZX")
 
   return new ImageResponse(
     <div tw="flex text-black bg-white w-full h-full p-16">
@@ -31,7 +32,7 @@ export async function GET(request: Request) {
               letterSpacing: "-0.025em",
             }}
           >
-            {domain}
+            {title}
           </h1>
         </div>
 
@@ -42,12 +43,10 @@ export async function GET(request: Request) {
               fontFamily: "GeistSans",
               fontWeight: 500,
               fontSize: 32,
-              color: isForSale ? "#22c55e" : "#71717a",
+              color: "#71717a",
             }}
           >
-            {isForSale
-              ? "The domain name is for sale"
-              : "The website will be launched soon"}
+            AI × Electrical Engineering
           </p>
         </div>
       </div>
@@ -64,10 +63,7 @@ export async function GET(request: Request) {
           width={128}
           height={64}
         >
-          <path
-            fill="currentColor"
-            d="M192 256H64v-64h128v64ZM448 64H320v128h128v64H256V0h192v64ZM64 192H0V64h64v128ZM512 192h-64V64h64v128ZM192 64H64V0h128v64Z"
-          />
+          <path fill="currentColor" d={GLYPH_PATH} />
         </svg>
       </div>
     </div>,

@@ -2,7 +2,6 @@
   "name": "zan-xiao-portfolio",
   "version": "0.1.0",
   "description": "Personal website of Zan Xiao.",
-  "homepage": "https://xz1028.github.io",
   "license": "MIT",
   "author": {
     "name": "Zan Xiao",
@@ -10,17 +9,13 @@
   },
   "contributors": [
     {
-      "name": "Anx",
-      "url": "https://github.com/AnxForever"
-    },
-    {
       "name": "Zan Xiao",
       "url": "https://github.com/xz1028"
     }
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/AnxForever/anx-portfolio.git"
+    "url": "git+https://github.com/xz1028/Zan-Xiao.git"
   },
   "scripts": {
     "dev": "next dev",

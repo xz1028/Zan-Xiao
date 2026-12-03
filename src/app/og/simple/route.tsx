@@ -2,6 +2,8 @@ import { readFileSync } from "node:fs"
 import { join } from "node:path"
 import { ImageResponse } from "next/og"
 
+import { GLYPH_PATH } from "@/features/portfolio/components/anx-mark-solid-geometry"
+
 import { clampParam } from "../params"
 
 const geistSemiBold = readFileSync(
@@ -15,7 +17,7 @@ const geistMonoRegular = readFileSync(
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url)
 
-  const title = clampParam(searchParams.get("title"), 160)
+  const title = clampParam(searchParams.get("title"), 160, "Zan Xiao · ZX")
   const description = clampParam(searchParams.get("description"), 320)
 
   return new ImageResponse(
@@ -32,10 +34,7 @@ export async function GET(request: Request) {
           width={128}
           height={64}
         >
-          <path
-            fill="currentColor"
-            d="M64 0h96v32h-96zM32 32h160v32h-160zM0 64h64v32h-64zM160 64h64v32h-64zM0 96h64v32h-64zM160 96h64v32h-64zM0 128h224v32h-224zM0 160h224v32h-224zM0 192h64v32h-64zM160 192h64v32h-64zM0 224h64v32h-64zM160 224h64v32h-64zM288 0h64v32h-64zM448 0h64v32h-64zM288 32h96v32h-96zM416 32h96v32h-96zM320 64h160v32h-160zM352 96h96v32h-96zM352 128h96v32h-96zM320 160h160v32h-160zM288 192h96v32h-96zM416 192h96v32h-96zM288 224h64v32h-64zM448 224h64v32h-64z"
-          />
+          <path fill="currentColor" d={GLYPH_PATH} />
         </svg>
       </div>
 

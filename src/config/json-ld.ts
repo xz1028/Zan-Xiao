@@ -14,7 +14,7 @@ export const JSON_LD_ID = {
   person: `${SITE_INFO.url}/#person`,
 } as const
 
-export const personJsonLd: Person = {
+export const personJsonLd = {
   "@type": "Person",
   "@id": JSON_LD_ID.person,
   name: USER.displayName,
@@ -28,4 +28,4 @@ export const personJsonLd: Person = {
   knowsAbout: USER.keywords,
   // Public profiles opt in via their `sameAs` flag (Knowledge Graph).
   sameAs: SOCIAL_LINKS.filter((link) => link.sameAs).map((link) => link.href),
-}
+} satisfies Person

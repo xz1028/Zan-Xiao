@@ -18,16 +18,17 @@ import { JsonLdScript } from "@/lib/json-ld"
 import { Providers } from "@/components/providers"
 import { USER } from "@/features/portfolio/data/user"
 
-function getWebSiteJsonLd(): WithContext<WebSite> {
+function getWebSiteJsonLd(locale: "zh" | "en"): WithContext<WebSite> {
+  const d = getDictionary(locale)
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
     "@id": JSON_LD_ID.website,
-    name: SITE_INFO.name,
+    name: d.brand.name,
     url: SITE_INFO.url,
-    description: SITE_INFO.description,
-    inLanguage: "zh-CN",
-    author: personJsonLd,
+    description: d.hero.intro,
+    inLanguage: locale === "zh" ? "zh-CN" : "en",
+    author: { ...personJsonLd, name: d.brand.name, description: d.hero.intro },
   }
 }
 
@@ -46,7 +47,7 @@ const darkModeScript = String.raw`
   } catch (_) {}
 `
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   metadataBase: new URL(SITE_INFO.url),
   title: {
     template: `%s – ${SITE_INFO.name}`,
@@ -125,6 +126,19 @@ export const metadata: Metadata = {
   },
 }
 
+export async function generateMetadata(): Promise<Metadata> {
+  const requested = (await headers()).get("x-zx-locale")
+  const d = getDictionary(isLocale(requested) ? requested : "en")
+  return {
+    ...baseMetadata,
+    title: {
+      template: `%s – ${d.brand.name}`,
+      default: `${d.brand.name} · ${d.brand.field}`,
+    },
+    description: d.hero.intro,
+  }
+}
+
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
@@ -178,11 +192,11 @@ export default async function RootLayout({
             `,
           }}
         />
-        <JsonLdScript data={getWebSiteJsonLd()} />
+        <JsonLdScript data={getWebSiteJsonLd(locale)} />
         <link
           rel="alternate"
           type="application/rss+xml"
-          title={`${SITE_INFO.name} – Blog`}
+          title={`${dictionary.brand.name} – ${dictionary.nav.blog}`}
           href="/blog/rss"
         />
       </head>

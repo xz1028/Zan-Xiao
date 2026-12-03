@@ -1,7 +1,7 @@
 {
-  "short_name": "Zan Xiao",
-  "name": "Zan Xiao — Projects and notes",
-  "description": "Projects, research and notes by Zan Xiao.",
+  "short_name": "ZX",
+  "name": "ZX \u00b7 Zan Xiao",
+  "description": "AI and electrical engineering research, projects and notes by Zan Xiao.",
   "icons": [
     {
       "src": "/favicon.svg",
@@ -28,8 +28,10 @@
       "purpose": "maskable"
     }
   ],
-  "id": "/?utm_source=pwa",
-  "start_url": "/?utm_source=pwa",
+  "id": "/",
+  "start_url": "/",
   "display": "standalone",
-  "scope": "/"
+  "scope": "/",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff"
 }
