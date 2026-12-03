@@ -13,8 +13,7 @@ const nextConfig: NextConfig = {
   },
   reactStrictMode: true,
   poweredByHeader: false,
-  // Self-hosted on the Aliyun box: `next build` emits .next/standalone with a
-  // minimal node_modules tree, which is what the systemd unit runs.
+  // Keep the optional standalone server output available for future deployment.
   output: "standalone",
   typedRoutes: true,
   transpilePackages: ["next-mdx-remote"],
@@ -86,11 +85,6 @@ const nextConfig: NextConfig = {
     return [
       // Old-site URLs first: they must win over the page routes they shadow.
       ...LEGACY_REDIRECTS,
-      {
-        source: "/wall-of-love",
-        destination: "/testimonials",
-        permanent: true,
-      },
       /**
        * /llms-full.txt used to serve the whole site as one document. It is now
        * covered by /llms.txt plus the per-section .md routes, so agents probing
