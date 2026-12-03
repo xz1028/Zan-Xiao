@@ -1,4 +1,5 @@
 import type { Locale } from "./config"
+import type { PublicationStatus } from "./publications"
 
 export type { Locale } from "./config"
 
@@ -16,6 +17,7 @@ export interface PortfolioContent {
     link?: string
   }[]
   publications: {
+    status: PublicationStatus
     title: string
     authors: string
     venue: string
@@ -46,7 +48,7 @@ const content: Record<Locale, PortfolioContent> = {
       "电气工程专业本科毕业年级学生，寻求电力系统、可再生能源与应用 AI 方向的科研助理和工程岗位。",
     about: [
       "我是肖赞，就读于长沙理工大学电气工程及其自动化专业，目前处于本科毕业年级。我希望寻找电力系统、可再生能源与数据驱动方法交叉方向的科研助理或应届工程岗位。",
-      "我的研究关注风电功率区间预测，以及极端天气下综合能源系统的可靠性评估。我已在 ACPEE 2026 发表一篇第一作者论文，其扩展期刊稿正在修改中，目前还在长沙理工大学参与两项有经费支持的科研项目。",
+      "我的研究关注风电功率区间预测，以及极端天气下综合能源系统的可靠性评估。我已在 ACPEE 2026 发表一篇第一作者论文，其扩展期刊稿已向 Electric Power Systems Research 修改后重投，目前还在长沙理工大学参与两项有经费支持的科研项目。",
       "科研之外，我也开发帮助工程工作复现的软件，包括 [LangGraph 简历—岗位匹配工作台](https://github.com/xz1028/resume-mass-apply)、[Function Calling 任务智能体](https://github.com/xz1028/todo-agent-xiaoming)，以及使用 Python、SQL 和 MATLAB/Simulink 的分析流程。",
       "我重视清晰的文档、严谨的实验，以及能交接给他人使用的工具。[英文简历](/cv.docx)记录了完整经历，这个网站则以便于浏览的方式呈现其中的重点。",
     ],
@@ -84,7 +86,7 @@ const content: Record<Locale, PortfolioContent> = {
           "基于 FastAPI 和 Vue 3 构建，通过 LangGraph 对简历与岗位描述进行匹配评分。",
         description:
           "围绕兼容 OpenAI 的 API 构建匹配工作台。使用 LangGraph 编排上下文准备、评分、校验与存储，并实现 JSON 校验、双指纹缓存和有次数上限的格式修复。\n\n使用 SQL 聚合、连接与窗口函数分析匹配结果，构建了 12 个合成评估案例和可复用的分析技能。项目通过 203 项自动化测试，涵盖 Windows CI。\n\n[源码](https://github.com/xz1028/resume-mass-apply)",
-        period: "11.2026 – 至今",
+        period: "11.2026",
         skills: ["FastAPI", "Vue 3", "LangGraph", "SQL", "LLM API"],
         link: "https://github.com/xz1028/resume-mass-apply",
       },
@@ -94,7 +96,7 @@ const content: Record<Locale, PortfolioContent> = {
         summary: "在开源挑战项目基础上扩展，将自然语言转换为任务操作。",
         description:
           "基于 React、TypeScript 和 Express 扩展开源任务管理挑战项目，通过 Function Calling 接入 DeepSeek，支持任务查询、创建、更新与完成。\n\n实现服务端参数校验、JSON 持久化及父子任务状态联动，为批量删除加入确认，并处理模型超时与工具执行错误。\n\n[源码](https://github.com/xz1028/todo-agent-xiaoming)",
-        period: "11.2026 – 至今",
+        period: "11.2026",
         skills: [
           "React",
           "TypeScript",
@@ -127,7 +129,7 @@ const content: Record<Locale, PortfolioContent> = {
         title: "安全卫士",
         summary: "基于大数据的高空与有限空间作业安全防护装置。",
         description:
-          "负责技术方案设计、产品开发、申报材料与路演。部署 YOLOv8 实现个人防护装备检测和姿态估计，并集成边—云—端链路处理流式数据。\n\n项目于 2025 年获得第八届中国高校智能机器人创意大赛二等奖。",
+          "负责技术方案设计、产品开发、申报材料与路演。部署 YOLOv8 实现个人防护装备检测和姿态估计，并集成边—云—端链路处理流式数据。\n\n项目获得第三届“湘新力杯”电力创新设计竞赛三等奖（2024 年 8 月）。",
         period: "04.2024 – 03.2025",
         skills: ["YOLOv8", "边缘计算", "计算机视觉"],
       },
@@ -146,8 +148,17 @@ const content: Record<Locale, PortfolioContent> = {
         summary: "Newton-Raphson 潮流计算、短路分析与满足 N-1 要求的扩建规划。",
         description:
           "开展 Newton-Raphson 潮流分析与独立的短路计算，评估无功补偿和变压器分接头调整对电压的改善效果。\n\n使用 PSASP 验证电网规划备选方案，提出满足 N-1 故障校验要求的扩建方案。",
-        period: "12.2025 – 至今",
+        period: "12.2025",
         skills: ["PSASP", "潮流计算", "N-1 故障校验"],
+      },
+      {
+        id: "intelligent-cleaning-robot",
+        title: "智能清扫机器人",
+        summary: "语音交互、磁力清扫装置与软硬件系统集成。",
+        description:
+          "作为核心成员，编写语音交互模块程序，制作磁力清扫装置，并协助软硬件系统集成与测试。\n\n负责项目材料归档与文档管理，保障全过程可追溯。项目获得 2025 年第八届中国高校智能机器人创意大赛二等奖。",
+        period: "01.2025 – 08.2025",
+        skills: ["语音交互", "磁力清扫", "系统集成", "技术文档"],
       },
     ],
     publications: [
@@ -156,8 +167,9 @@ const content: Record<Locale, PortfolioContent> = {
           "Research on Short-Term Power Interval Prediction for Wind Power Based on JSD-Guided DIQR and CNN-BiGRU",
         authors: "Zan Xiao （第一作者）, et al.",
         venue: "Electric Power Systems Research — 修改后重投",
-        date: "2026",
+        date: "",
         note: "ACPEE 2026 论文的扩展期刊稿。",
+        status: "submitted",
       },
       {
         title:
@@ -168,6 +180,7 @@ const content: Record<Locale, PortfolioContent> = {
         date: "2026",
         url: "https://doi.org/10.1109/ACPEE69242.2026.11524425",
         note: "Ei Compendex 与 Scopus 收录。第一作者于 2026 年 4 月作报告。",
+        status: "published",
       },
       {
         title:
@@ -176,6 +189,7 @@ const content: Record<Locale, PortfolioContent> = {
         venue: "太阳能学报，47(6): 78–92",
         date: "2026",
         note: "EI Compendex 收录。",
+        status: "published",
       },
       {
         title:
@@ -186,6 +200,7 @@ const content: Record<Locale, PortfolioContent> = {
         date: "2026",
         url: "https://doi.org/10.1007/978-981-95-9287-6_55",
         note: "EI Compendex 收录。",
+        status: "published",
       },
     ],
     experience: [
@@ -202,7 +217,7 @@ const content: Record<Locale, PortfolioContent> = {
         role: "科研助理 — 绿电园区负荷预测",
         period: "11.2025 – 至今",
         description:
-          "参与绿电园区源荷特性与负荷预测研究，项目由国网宁夏电力有限公司经济技术研究院资助（2025ZK HX456）。\n\n通过异常检测与缺失值填补预处理源荷运行数据，使用 Python 分析季节与气象相关的负荷特征。整理预测数据集，协助超参数调优与对比实验，并编写研究文档和实验报告。",
+          "参与绿电园区源荷特性与负荷预测研究，项目由国网宁夏电力有限公司经济技术研究院资助（2025ZKH X456）。\n\n通过异常检测与缺失值填补预处理源荷运行数据，使用 Python 分析季节与气象相关的负荷特征。整理预测数据集，协助超参数调优与对比实验，并编写研究文档和实验报告。",
         skills: ["Python", "时间序列", "数据预处理", "预测"],
       },
       {
@@ -228,30 +243,50 @@ const content: Record<Locale, PortfolioContent> = {
         degree: "工学学士（预计 2027 年毕业） · 电气工程及其自动化",
         period: "09.2023 – 06.2027",
         detail:
-          "- 平均分：87.11/100；GPA：3.46/4.0。\n- 课程与研究关注电力系统、可再生能源及智能控制。\n- 2024 年和 2025 年获年度个人奖学金及三好学生（前 5%）。",
+          "- 平均分：87.11/100；GPA：3.46/4.0。\n- 课程与研究关注电力系统、可再生能源及智能控制。\n- 2024 年及 2025 年获年度个人奖学金（前 5%）；2025 年获 2024–2025 学年三好学生（前 5%）。",
       },
     ],
     skills: [
+      "普通话（母语）",
+      "英语（IELTS 6.5）",
       "Python",
       "PyTorch",
+      "NumPy",
+      "Pandas",
       "SQL",
       "C++",
-      "大语言模型应用",
+      "时间序列建模",
+      "数据预处理",
+      "对比实验",
+      "LangGraph",
+      "LLM API 集成",
+      "提示词设计",
       "Function Calling",
-      "TypeScript",
-      "Vue 3",
-      "React",
+      "结构化输出校验",
+      "缓存与回退处理",
       "FastAPI",
       "Express",
+      "REST API",
+      "Vue 3",
+      "React",
+      "TypeScript",
       "SQLite",
-      "MATLAB / PSASP / AutoCAD",
       "Git",
+      "AI 编程工具",
+      "可复用 Agent Skills",
+      "工作流实现",
+      "合成评估",
+      "AutoCAD",
+      "MATLAB/Simulink",
+      "Origin",
+      "PSASP",
+      "Microsoft Office",
     ],
     awards: [
       {
         title: "第八届中国高校智能机器人创意大赛 — 二等奖",
         date: "2025-08",
-        detail: "国家级。安全卫士 — 基于大数据的特种作业安全防护装置。",
+        detail: "国家级。智能清扫机器人项目。",
       },
       {
         title: "大学生机械工程创新创意大赛 — 三等奖",
@@ -266,27 +301,27 @@ const content: Record<Locale, PortfolioContent> = {
       {
         title: "第三届“湘新力杯”电力创新设计竞赛 — 三等奖",
         date: "2024-08",
-        detail: "国家级。",
+        detail: "国家级。安全卫士项目。",
       },
       {
         title: "中国国际大学生创新大赛（湖南省） — 三等奖",
         date: "2024-11",
-        detail: "省级。",
+        detail: "省级及区域级。智能充电项目。",
       },
       {
         title: "全国大学生数字媒体科技作品及创意竞赛 — 三等奖",
         date: "2024-11",
-        detail: "国家级。",
+        detail: "省级及区域级。",
       },
       {
         title: "第十七届中国大学生计算机设计大赛（中南地区） — 二等奖",
         date: "2024-06",
-        detail: "区域级。",
+        detail: "省级及区域级。",
       },
       {
         title: "第十届全国大学生能源经济学术创意大赛 — 三等奖",
         date: "2024-05",
-        detail: "国家级。",
+        detail: "省级及区域级。",
       },
       {
         title: "2024–2025 学年三好学生（前 5%）",
@@ -295,8 +330,39 @@ const content: Record<Locale, PortfolioContent> = {
       },
       {
         title: "2024–2025 学年一等奖学金（前 5%）",
+        date: "2024",
+        detail: "校级。",
+      },
+      {
+        title: "长沙理工大学优秀共青团员",
+        date: "2025 & 2026",
+        detail: "校级。",
+      },
+      {
+        title:
+          "第十八届全国大学生节能减排社会实践与科技竞赛（长沙理工大学） — 三等奖",
+        date: "2025-05",
+        detail: "校级。",
+      },
+      {
+        title: "长沙理工大学年度个人奖学金（前 5%）",
+        date: "2024 & 2025",
+        detail: "校级。",
+      },
+      {
+        title: "长沙理工大学 2024–2025 学年优秀学生干部",
         date: "2025",
         detail: "校级。",
+      },
+      {
+        title: "2024 年中国国际大学生创新大赛（长沙理工大学） — 三等奖",
+        date: "2024-09",
+        detail: "校级。",
+      },
+      {
+        title: "软件著作权：用户数据安全管理系统 V1.0",
+        date: "",
+        detail: "登记号：2024SR0946198。",
       },
     ],
   },
@@ -305,7 +371,7 @@ const content: Record<Locale, PortfolioContent> = {
       "Final-year electrical engineering student seeking research assistant and engineering roles in power systems, renewable energy and applied AI.",
     about: [
       "I'm Zan Xiao, a final-year electrical engineering and automation student at Changsha University of Science and Technology. I am looking for a research assistant position or a graduate engineering role where power systems, renewable energy and data-driven methods meet.",
-      "My research focuses on wind power interval forecasting and reliability assessment of integrated energy systems under extreme weather. I have published a first-author paper at ACPEE 2026, with an extended journal version under revision, and I currently assist on two funded research projects at CSUST.",
+      "My research focuses on wind power interval forecasting and reliability assessment of integrated energy systems under extreme weather. I have published a first-author paper at ACPEE 2026, with an extended journal version revised and resubmitted to Electric Power Systems Research, and I currently assist on two funded research projects at CSUST.",
       "Alongside research, I build software that makes engineering work more reproducible: a [LangGraph resume–job matching workbench](https://github.com/xz1028/resume-mass-apply), a [Function Calling task agent](https://github.com/xz1028/todo-agent-xiaoming), and analysis workflows in Python, SQL and MATLAB/Simulink.",
       "I value clear documentation, careful experiments and tools that can be handed to someone else. My [English CV](/cv.docx) has the full background; this site is a shorter, navigable version of it.",
     ],
@@ -343,7 +409,7 @@ const content: Record<Locale, PortfolioContent> = {
           "A FastAPI and Vue 3 workbench that scores resumes against job descriptions with LangGraph.",
         description:
           "Built a matching workbench around an OpenAI-compatible API. LangGraph orchestrates context preparation, scoring, validation and storage, with JSON checks, dual-fingerprint caching and bounded format repair.\n\nUsed SQL aggregation, joins and window functions for matching analytics, created 12 synthetic evaluation cases and a reusable analysis skill. The project passed 203 automated tests, including Windows CI.\n\n[Source](https://github.com/xz1028/resume-mass-apply)",
-        period: "11.2026 – present",
+        period: "11.2026",
         skills: ["FastAPI", "Vue 3", "LangGraph", "SQL", "LLM API"],
         link: "https://github.com/xz1028/resume-mass-apply",
       },
@@ -354,7 +420,7 @@ const content: Record<Locale, PortfolioContent> = {
           "An open-source challenge extension turning natural language into task operations.",
         description:
           "Extended an open-source task-management challenge with React, TypeScript and Express. Integrated DeepSeek through Function Calling for task queries, creation, updates and completion.\n\nImplemented server-side parameter validation, JSON persistence and parent-child status updates, with confirmation for bulk deletion and handling for model timeouts and tool-execution errors.\n\n[Source](https://github.com/xz1028/todo-agent-xiaoming)",
-        period: "11.2026 – present",
+        period: "11.2026",
         skills: [
           "React",
           "TypeScript",
@@ -390,7 +456,7 @@ const content: Record<Locale, PortfolioContent> = {
         summary:
           "A big-data-based safety protector for high-altitude and confined-space operations.",
         description:
-          "Led technical scheme design, product development, proposal preparation and roadshows. Deployed YOLOv8 for PPE detection and pose estimation, and integrated an edge-cloud-terminal pipeline for streaming-data processing.\n\nThe project received the 2nd prize at the 8th China University Intelligent Robot Creative Competition in 2025.",
+          "Led technical scheme design, product development, proposal preparation and roadshows. Deployed YOLOv8 for PPE detection and pose estimation, and integrated an edge-cloud-terminal pipeline for streaming-data processing.\n\nThe project received the 3rd prize at the 3rd Xiangxinli Cup Electric Power Innovation Design Contest in August 2024.",
         period: "04.2024 – 03.2025",
         skills: ["YOLOv8", "Edge computing", "Computer vision"],
       },
@@ -411,8 +477,23 @@ const content: Record<Locale, PortfolioContent> = {
           "Newton-Raphson power flow, short-circuit analysis and N-1 expansion planning.",
         description:
           "Performed Newton-Raphson power-flow analysis and separate short-circuit calculations; evaluated reactive-power compensation and transformer tap adjustments for voltage improvement.\n\nUsed PSASP to validate grid-planning alternatives and proposed an expansion scheme meeting N-1 contingency requirements.",
-        period: "12.2025 – present",
+        period: "12.2025",
         skills: ["PSASP", "Power flow", "N-1 contingency"],
+      },
+      {
+        id: "intelligent-cleaning-robot",
+        title: "Intelligent cleaning robot",
+        summary:
+          "Voice interaction, a magnetic sweeping device and hardware-software integration.",
+        description:
+          "As a core member, programmed the voice interaction module, manufactured a magnetic sweeping device, and supported hardware-software system integration and testing.\n\nManaged project material archiving and documentation for full process traceability. The project received the 2nd prize at the 8th China University Intelligent Robot Creative Competition in 2025.",
+        period: "01.2025 – 08.2025",
+        skills: [
+          "Voice interaction",
+          "Magnetic sweeping",
+          "System integration",
+          "Technical documentation",
+        ],
       },
     ],
     publications: [
@@ -421,8 +502,9 @@ const content: Record<Locale, PortfolioContent> = {
           "Research on Short-Term Power Interval Prediction for Wind Power Based on JSD-Guided DIQR and CNN-BiGRU",
         authors: "Zan Xiao (1st author), et al.",
         venue: "Electric Power Systems Research — revised and resubmitted",
-        date: "2026",
+        date: "",
         note: "Extended journal version of the ACPEE 2026 work.",
+        status: "submitted",
       },
       {
         title:
@@ -433,6 +515,7 @@ const content: Record<Locale, PortfolioContent> = {
         date: "2026",
         url: "https://doi.org/10.1109/ACPEE69242.2026.11524425",
         note: "Ei Compendex & Scopus. Presented by the first author in April 2026.",
+        status: "published",
       },
       {
         title:
@@ -441,6 +524,7 @@ const content: Record<Locale, PortfolioContent> = {
         venue: "Acta Energiae Solaris Sinica, 47(6): 78–92",
         date: "2026",
         note: "EI Compendex.",
+        status: "published",
       },
       {
         title:
@@ -450,6 +534,7 @@ const content: Record<Locale, PortfolioContent> = {
         date: "2026",
         url: "https://doi.org/10.1007/978-981-95-9287-6_55",
         note: "EI Compendex.",
+        status: "published",
       },
     ],
     experience: [
@@ -466,7 +551,7 @@ const content: Record<Locale, PortfolioContent> = {
         role: "Research Assistant — load forecasting for green power parks",
         period: "11.2025 – present",
         description:
-          "Research on source-load characteristics and load forecasting for green power parks, funded by State Grid Ningxia Electric Power Co., Ltd., Economic and Technological Research Institute (2025ZK HX456).\n\nPreprocessed source-load operational data using anomaly detection and missing-value imputation; used Python to analyse seasonal and weather-related load characteristics. Prepared forecasting datasets, supported hyperparameter tuning and comparative experiments, and compiled research documents and experimental reports.",
+          "Research on source-load characteristics and load forecasting for green power parks, funded by State Grid Ningxia Electric Power Co., Ltd., Economic and Technological Research Institute (2025ZKH X456).\n\nPreprocessed source-load operational data using anomaly detection and missing-value imputation; used Python to analyse seasonal and weather-related load characteristics. Prepared forecasting datasets, supported hyperparameter tuning and comparative experiments, and compiled research documents and experimental reports.",
         skills: ["Python", "Time series", "Data preprocessing", "Forecasting"],
       },
       {
@@ -493,32 +578,51 @@ const content: Record<Locale, PortfolioContent> = {
           "Bachelor of Engineering (expected 2027) · Electrical Engineering and Automation",
         period: "09.2023 – 06.2027",
         detail:
-          "- Average score: 87.11/100; GPA: 3.46/4.0.\n- Courses and research focus on power systems, renewable energy and intelligent control.\n- Annual individual scholarship and merit student (top 5%) in 2024 and 2025.",
+          "- Average score: 87.11/100; GPA: 3.46/4.0.\n- Courses and research focus on power systems, renewable energy and intelligent control.\n- Annual Individual Scholarship (top 5%) in 2024 and 2025; Merit Student of Academic Year 2024–2025 (top 5%), awarded in 2025.",
       },
     ],
     skills: [
+      "Mandarin Chinese (native)",
+      "English (IELTS 6.5)",
       "Python",
       "PyTorch",
+      "NumPy",
+      "Pandas",
       "SQL",
       "C++",
-      "LLM applications",
+      "Time-series modelling",
+      "Data preprocessing",
+      "Comparative experiments",
+      "LangGraph",
+      "LLM API integration",
+      "Prompt design",
       "Function Calling",
-      "TypeScript",
-      "Vue 3",
-      "React",
+      "Structured-output validation",
+      "Caching and fallback handling",
       "FastAPI",
       "Express",
+      "REST APIs",
+      "Vue 3",
+      "React",
+      "TypeScript",
       "SQLite",
-      "MATLAB / PSASP / AutoCAD",
       "Git",
+      "AI coding tools",
+      "Reusable Agent Skills",
+      "Workflow implementation",
+      "Synthetic evaluation",
+      "AutoCAD",
+      "MATLAB/Simulink",
+      "Origin",
+      "PSASP",
+      "Microsoft Office",
     ],
     awards: [
       {
         title:
           "8th China University Intelligent Robot Creative Competition — 2nd prize",
         date: "2025-08",
-        detail:
-          "National. Safety Guard — big-data-based special operations safety protector.",
+        detail: "National. Intelligent cleaning robot project.",
       },
       {
         title:
@@ -536,19 +640,20 @@ const content: Record<Locale, PortfolioContent> = {
         title:
           "3rd Xiangxinli Cup Electric Power Innovation Design Contest — 3rd prize",
         date: "2024-08",
-        detail: "National",
+        detail:
+          "National. Safety Guard — big-data-based special operations safety protector.",
       },
       {
         title:
           "China International College Student Innovation Competition (Hunan Province) — 3rd prize",
         date: "2024-11",
-        detail: "Provincial",
+        detail: "Provincial. Smart charging project.",
       },
       {
         title:
           "National College Students Digital Media Technology Works and Creativity Competition — 3rd prize",
         date: "2024-11",
-        detail: "National",
+        detail: "Provincial and regional",
       },
       {
         title:
@@ -560,7 +665,7 @@ const content: Record<Locale, PortfolioContent> = {
         title:
           "10th China National College Students Competition on Energy Economics — 3rd prize",
         date: "2024-05",
-        detail: "National",
+        detail: "Provincial and regional",
       },
       {
         title:
@@ -571,8 +676,42 @@ const content: Record<Locale, PortfolioContent> = {
       {
         title:
           "Scholarship of Academic Year 2024–2025 (top 5%) — 1st prize scholarship",
+        date: "2024",
+        detail: "University.",
+      },
+      {
+        title: "Communist Youth League of CSUST — Outstanding member",
+        date: "2025 & 2026",
+        detail: "University.",
+      },
+      {
+        title:
+          "18th National College Students Social Practice and Science Contest on Energy Saving and Emission Reduction (CSUST) — 3rd prize",
+        date: "2025-05",
+        detail: "University",
+      },
+      {
+        title:
+          "Annual Individual Scholarship, CSUST (top 5%) — Annual individual scholarship",
+        date: "2024 & 2025",
+        detail: "University.",
+      },
+      {
+        title:
+          "Excellent Student Cadre of Academic Year 2024–2025, CSUST — Excellent student cadre",
         date: "2025",
         detail: "University",
+      },
+      {
+        title:
+          "2024 China International College Student Innovation Competition (CSUST) — 3rd prize",
+        date: "2024-09",
+        detail: "University",
+      },
+      {
+        title: "Software copyright: User Data Security Management System V1.0",
+        date: "",
+        detail: "Registration No. 2024SR0946198.",
       },
     ],
   },

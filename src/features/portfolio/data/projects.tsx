@@ -7,7 +7,7 @@ export const PROJECTS: Project[] = [
     title: "Resume–job matching workbench",
     summary:
       "A FastAPI and Vue 3 workbench that scores resumes against job descriptions with LangGraph.",
-    period: { start: "11.2026" },
+    period: { start: "11.2026", end: "11.2026" },
     link: "https://github.com/xz1028/resume-mass-apply",
     skills: ["FastAPI", "Vue 3", "LangGraph", "SQL", "LLM API"],
     isExpanded: true,
@@ -24,7 +24,7 @@ Used SQL aggregation, joins and window functions for matching analytics, created
     title: "Xiaoming task agent",
     summary:
       "An open-source challenge extension turning natural language into task operations.",
-    period: { start: "11.2026" },
+    period: { start: "11.2026", end: "11.2026" },
     link: "https://github.com/xz1028/todo-agent-xiaoming",
     skills: ["React", "TypeScript", "Express", "DeepSeek", "Function Calling"],
     isExpanded: true,
@@ -65,7 +65,7 @@ Developed a dynamic FAHP-EWM-TOPSIS multi-criteria evaluation framework, validat
     skills: ["YOLOv8", "Edge computing", "Computer vision"],
     description: `Led technical scheme design, product development, proposal preparation and roadshows. Deployed YOLOv8 for PPE detection and pose estimation, and integrated an edge-cloud-terminal pipeline for streaming-data processing.
 
-The project received the 2nd prize at the 8th China University Intelligent Robot Creative Competition in 2025.`,
+The project received the 3rd prize at the 3rd Xiangxinli Cup Electric Power Innovation Design Contest in August 2024.`,
   },
   {
     id: "smart-charging",
@@ -83,10 +83,26 @@ Developed and debugged charging-controller and charging-pile hardware; verified 
     title: "Power grid planning course design",
     summary:
       "Newton-Raphson power flow, short-circuit analysis and N-1 expansion planning.",
-    period: { start: "12.2025" },
+    period: { start: "12.2025", end: "12.2025" },
     skills: ["PSASP", "Power flow", "N-1 contingency"],
     description: `Performed Newton-Raphson power-flow analysis and separate short-circuit calculations; evaluated reactive-power compensation and transformer tap adjustments for voltage improvement.
 
 Used PSASP to validate grid-planning alternatives and proposed an expansion scheme meeting N-1 contingency requirements.`,
+  },
+  {
+    id: "intelligent-cleaning-robot",
+    title: "Intelligent cleaning robot",
+    summary:
+      "Voice interaction, a magnetic sweeping device and hardware-software integration.",
+    period: { start: "01.2025", end: "08.2025" },
+    skills: [
+      "Voice interaction",
+      "Magnetic sweeping",
+      "System integration",
+      "Technical documentation",
+    ],
+    description: `As a core member, programmed the voice interaction module, manufactured a magnetic sweeping device, and supported hardware-software system integration and testing.
+
+Managed project material archiving and documentation for full process traceability. The project received the 2nd prize at the 8th China University Intelligent Robot Creative Competition in 2025.`,
   },
 ]

@@ -1,3 +1,5 @@
+import type { PublicationStatus } from "@/i18n/publications"
+
 export const CAREER_SUMMARY = {
   tagline:
     "Final-year electrical engineering student looking for research assistant and engineering roles in power systems, renewable energy and applied AI.",
@@ -16,7 +18,7 @@ export const RA_HIGHLIGHTS = [
   {
     title: "Published research output",
     detail:
-      "First-author paper at ACPEE 2026 (Ei Compendex & Scopus); an extended journal version is under revision for Electric Power Systems Research.",
+      "First-author paper at ACPEE 2026 (Ei Compendex & Scopus); an extended journal version has been revised and resubmitted to Electric Power Systems Research.",
   },
   {
     title: "Funded research experience",
@@ -67,13 +69,22 @@ export const RESEARCH_DIRECTIONS = [
   },
 ]
 
-export const PUBLICATIONS = [
+export const PUBLICATIONS: {
+  title: string
+  authors: string
+  venue: string
+  date: string
+  status: PublicationStatus
+  url?: string
+  note?: string
+}[] = [
   {
     title:
       "Research on Short-Term Power Interval Prediction for Wind Power Based on JSD-Guided DIQR and CNN-BiGRU",
     authors: "Zan Xiao (1st author), et al.",
     venue: "Electric Power Systems Research — revised and resubmitted",
-    date: "2026",
+    date: "",
+    status: "submitted",
     url: undefined,
     note: "Extended journal version of the ACPEE 2026 work.",
   },
@@ -84,6 +95,7 @@ export const PUBLICATIONS = [
     venue:
       "2026 11th Asia Conference on Power and Electrical Engineering (ACPEE), Macao, China, pp. 1008–1012",
     date: "2026",
+    status: "published",
     url: "https://doi.org/10.1109/ACPEE69242.2026.11524425",
     note: "Ei Compendex & Scopus. Presented by the first author in April 2026.",
   },
@@ -93,6 +105,7 @@ export const PUBLICATIONS = [
     authors: "Linjun Zeng, Hongyi Ma, Zan Xiao, et al.",
     venue: "Acta Energiae Solaris Sinica, 47(6): 78–92",
     date: "2026",
+    status: "published",
     url: undefined,
     note: "EI Compendex.",
   },
@@ -102,6 +115,7 @@ export const PUBLICATIONS = [
     authors: "Hongyi Ma, Linjun Zeng, Guoguo Yi, Zan Xiao, et al.",
     venue: "EENES 2025, Lecture Notes in Electrical Engineering, vol. 1615",
     date: "2026",
+    status: "published",
     url: "https://doi.org/10.1007/978-981-95-9287-6_55",
     note: "EI Compendex.",
   },

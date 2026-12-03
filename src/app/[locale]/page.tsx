@@ -49,8 +49,8 @@ export default async function Home({ params }: LocaleParams) {
         </div>
       </section>
       <Directions locale={locale} />
-      <Publications locale={locale} />
       <Projects locale={locale} />
+      <Publications locale={locale} />
       <Experience locale={locale} />
       <Education locale={locale} />
       <About locale={locale} />

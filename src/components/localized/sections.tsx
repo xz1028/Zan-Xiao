@@ -1,6 +1,8 @@
 import type { Locale } from "@/i18n/config"
 import { getContent } from "@/i18n/content"
 import { getDictionary } from "@/i18n/dictionaries"
+import { getDisplayedProjects } from "@/i18n/projects"
+import { getPublicationGroups } from "@/i18n/publications"
 
 import { Markdown } from "@/components/markdown"
 import { CONTACT } from "@/features/portfolio/data/career"
@@ -83,7 +85,7 @@ export function Projects({
       number="02"
     >
       <div className="zx-projects">
-        {c.projects.map((p, i) => (
+        {getDisplayedProjects(c.projects, all).map((p, i) => (
           <article className="zx-project" key={p.id}>
             <div className="zx-project-meta">
               <span className="zx-index">{String(i + 1).padStart(2, "0")}</span>
@@ -113,6 +115,11 @@ export function Projects({
           </article>
         ))}
       </div>
+      {!all && (
+        <a className="zx-text-link" href={`/${locale}/career#projects`}>
+          {d.sections.allProjects} ↗
+        </a>
+      )}
     </Section>
   )
 }
@@ -121,29 +128,48 @@ export function Publications({ locale }: { locale: Locale }) {
     c = getContent(locale)
   return (
     <Section id="publications" title={d.sections.publications} number="03">
-      <ol className="zx-paper-list">
-        {c.publications.map((p, i) => (
-          <li key={p.title}>
-            <span className="zx-index">{String(i + 1).padStart(2, "0")}</span>
-            <div>
-              <h3>
-                {p.url ? (
-                  <a href={p.url} target="_blank" rel="noopener noreferrer">
-                    {p.title} ↗
-                  </a>
-                ) : (
-                  p.title
-                )}
-              </h3>
-              <p>{p.authors}</p>
-              <p>
-                {p.venue} · {p.date}
-              </p>
-              {p.note && <p>{p.note}</p>}
-            </div>
-          </li>
-        ))}
-      </ol>
+      {getPublicationGroups(c.publications).map((group) => (
+        <div className="zx-paper-group" key={group.status}>
+          <h3 className="zx-group-title">
+            {
+              d.sections[
+                group.status === "published"
+                  ? "published"
+                  : group.status === "submitted"
+                    ? "submitted"
+                    : "preparation"
+              ]
+            }{" "}
+            <span className="zx-index">{group.items.length}</span>
+          </h3>
+          <ol className="zx-paper-list">
+            {group.items.map((p, i) => (
+              <li key={p.title}>
+                <span className="zx-index">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <div>
+                  <h4>
+                    {p.url ? (
+                      <a href={p.url} target="_blank" rel="noopener noreferrer">
+                        {p.title} ↗
+                      </a>
+                    ) : (
+                      p.title
+                    )}
+                  </h4>
+                  <p>{p.authors}</p>
+                  <p>
+                    {p.venue}
+                    {p.date && ` · ${p.date}`}
+                  </p>
+                  {p.note && <p>{p.note}</p>}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      ))}
     </Section>
   )
 }

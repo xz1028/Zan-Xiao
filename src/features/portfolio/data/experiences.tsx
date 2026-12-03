@@ -25,7 +25,7 @@ Assisted in modelling electricity-gas-heat coupled systems in MATLAB/Simulink an
         title: "Research Assistant — load forecasting for green power parks",
         employmentPeriod: { start: "11.2025" },
         employmentType: "Research",
-        description: `Research on source-load characteristics and load forecasting for green power parks, funded by State Grid Ningxia Electric Power Co., Ltd., Economic and Technological Research Institute (2025ZK HX456).
+        description: `Research on source-load characteristics and load forecasting for green power parks, funded by State Grid Ningxia Electric Power Co., Ltd., Economic and Technological Research Institute (2025ZKH X456).
 
 Preprocessed source-load operational data using anomaly detection and missing-value imputation; used Python to analyse seasonal and weather-related load characteristics. Prepared forecasting datasets, supported hyperparameter tuning and comparative experiments, and compiled research documents and experimental reports.`,
         skills: ["Python", "Time series", "Data preprocessing", "Forecasting"],

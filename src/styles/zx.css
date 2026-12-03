@@ -83,3 +83,8 @@
  .zx-direction-grid { grid-template-columns:1fr; gap:26px; }
  .zx-main,.zx-footer { margin:0 8px; }
 }
+.zx-paper-group + .zx-paper-group { margin-top:32px; padding-top:24px; border-top:1px solid var(--border); }
+.zx-group-title { margin-bottom:20px; }
+.zx-group-title .zx-index { margin-left:8px; }
+.zx-paper-list h4 { font-size:15px; font-weight:500; line-height:1.5; }
+.zx-markdown ul { margin:16px 0; padding-left:18px; list-style:disc; color:var(--muted-foreground); font-size:14px; }
