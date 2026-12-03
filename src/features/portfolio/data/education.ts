@@ -12,7 +12,7 @@ export const EDUCATION: Education[] = [
     },
     description: `- Average score: 87.11/100; GPA: 3.46/4.0.
 - Courses and research focus on power systems, renewable energy and intelligent control.
-- Annual individual scholarship and merit student (top 5%) in 2024 and 2025.`,
+- Annual individual scholarships (top 5%) in 2024 and 2025; Merit Student for academic year 2024–2025 (top 5%), awarded in 2025.`,
     skills: ["Power systems", "Python", "MATLAB", "AutoCAD"],
     isExpanded: true,
   },
