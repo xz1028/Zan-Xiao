@@ -52,7 +52,7 @@ const en = {
     publications: "Publications",
     experience: "Research and engineering experience",
     education: "Education",
-    skills: "Technical toolkit",
+    skills: "Tech stack",
     about: "About",
     awards: "Honours and outputs",
     notes: "Research and build notes",
@@ -72,6 +72,16 @@ const en = {
     details: "Method and contribution",
     entries: "entries",
     results: "results",
+  },
+  toolkit: {
+    groups: {
+      data: "AI & data",
+      agents: "Agents & LLMs",
+      engineering: "Electrical & simulation",
+      web: "Web development",
+      languages: "Languages",
+    },
+    practices: "Methods & practices",
   },
   empty: {
     title: "Nothing here yet",
@@ -139,7 +149,7 @@ const zh: Dictionary = {
     publications: "学术论文",
     experience: "科研与工程经历",
     education: "教育背景",
-    skills: "技术工具",
+    skills: "技术栈",
     about: "关于我",
     awards: "荣誉与成果",
     notes: "研究与开发笔记",
@@ -159,6 +169,16 @@ const zh: Dictionary = {
     details: "方法与个人贡献",
     entries: "项",
     results: "条结果",
+  },
+  toolkit: {
+    groups: {
+      data: "AI 与数据",
+      agents: "Agent 应用",
+      engineering: "电气与仿真",
+      web: "Web 开发",
+      languages: "语言能力",
+    },
+    practices: "方法与实践",
   },
   empty: {
     title: "内容准备中",

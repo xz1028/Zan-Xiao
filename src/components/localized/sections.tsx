@@ -8,6 +8,8 @@ import { CV } from "@/config/contact"
 import { Markdown } from "@/components/markdown"
 import { CONTACT } from "@/features/portfolio/data/career"
 
+import { TechnicalToolkit } from "./technical-toolkit"
+
 export function Section({
   id,
   title,
@@ -211,7 +213,7 @@ export function Education({ locale }: { locale: Locale }) {
         ))}
       </Section>
       <Section id="skills" title={d.sections.skills}>
-        <Tags values={c.skills} />
+        <TechnicalToolkit locale={locale} />
       </Section>
     </>
   )
