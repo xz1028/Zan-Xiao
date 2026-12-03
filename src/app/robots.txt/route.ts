@@ -27,7 +27,7 @@ export function GET() {
   const lines = [
     `# ${SITE_INFO.name} – ${SITE_INFO.url}`,
     `# Agent index: ${SITE_INFO.url}/llms.txt`,
-    `# Markdown mirrors: ${SITE_INFO.url}/blog/<slug>.md, /about.md, /projects.md, /experience.md, /education.md, /recognition.md, /craft.md, /bookmarks.md`,
+    `# Markdown mirrors: ${SITE_INFO.url}/blog/<slug>.md, /about.md, /projects.md, /experience.md, /education.md, /recognition.md`,
     "",
     "User-agent: *",
     "Allow: /",

@@ -587,3 +587,8 @@
     transform: none;
   }
 }
+@media (min-width: 768px) {
+  .zx-header .zx-nav-trigger {
+    display: none;
+  }
+}

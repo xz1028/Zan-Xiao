@@ -1,24 +1,27 @@
 "use client"
 
-import { useRef, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { usePathname } from "next/navigation"
 import { useI18n } from "@/i18n/provider"
 
 export function Navigation() {
   const { locale, dictionary: d } = useI18n(),
     pathname = usePathname()
-  const [open, setOpen] = useState(false),
-    trigger = useRef<HTMLButtonElement>(null)
+  const [open, setOpen] = useState(false)
+  const trigger = useRef<HTMLButtonElement>(null)
+  useEffect(() => {
+    if (!open) return
+    const close = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false)
+        trigger.current?.focus()
+      }
+    }
+    document.addEventListener("keydown", close)
+    return () => document.removeEventListener("keydown", close)
+  }, [open])
   return (
-    <div
-      className="zx-nav-wrap"
-      onKeyDown={(e) => {
-        if (e.key === "Escape" && open) {
-          setOpen(false)
-          trigger.current?.focus()
-        }
-      }}
-    >
+    <div className="zx-nav-wrap">
       <button
         ref={trigger}
         type="button"

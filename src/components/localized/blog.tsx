@@ -1,9 +1,10 @@
 "use client"
 
+import { useEffect, useState } from "react"
+import { useSearchParams } from "next/navigation"
 import type { Locale } from "@/i18n/config"
 import { getDictionary } from "@/i18n/dictionaries"
 import type { getPosts } from "@/i18n/posts"
-import { useQueryState } from "nuqs"
 
 export function BlogList({
   locale,
@@ -14,8 +15,26 @@ export function BlogList({
   posts: ReturnType<typeof getPosts>
   searchable?: boolean
 }) {
-  const d = getDictionary(locale),
-    [query, setQuery] = useQueryState("q", { defaultValue: "" })
+  const d = getDictionary(locale)
+  const searchParams = useSearchParams()
+  const [query, setQuery] = useState(searchParams.get("q") ?? "")
+  const updateQuery = (value: string) => {
+    setQuery(value)
+    const url = new URL(location.href)
+    if (value) url.searchParams.set("q", value)
+    else url.searchParams.delete("q")
+    history.replaceState(
+      history.state,
+      "",
+      `${url.pathname}${url.search}${url.hash}`
+    )
+  }
+  useEffect(() => {
+    const restoreQuery = () =>
+      setQuery(new URLSearchParams(location.search).get("q") ?? "")
+    window.addEventListener("popstate", restoreQuery)
+    return () => window.removeEventListener("popstate", restoreQuery)
+  }, [])
   const shown = posts.filter((p) =>
     `${p.title} ${p.description} ${p.content}`
       .toLocaleLowerCase(locale)
@@ -31,13 +50,13 @@ export function BlogList({
               id="note-search"
               type="search"
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              onChange={(e) => updateQuery(e.target.value)}
             />
             {query && (
               <button
                 type="button"
                 className="zx-control"
-                onClick={() => setQuery("")}
+                onClick={() => updateQuery("")}
               >
                 {d.actions.clear}
               </button>

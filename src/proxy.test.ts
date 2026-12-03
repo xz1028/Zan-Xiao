@@ -32,3 +32,18 @@ it("keeps root static assets out of locale redirects", () => {
       false
     )
 })
+
+it("returns a readable 404 for inactive text mirrors without touching their implementation", () => {
+  for (const path of ["/craft.md", "/bookmarks.md"]) {
+    expect(
+      unstable_doesMiddlewareMatch({ config, nextConfig: {}, url: path })
+    ).toBe(true)
+    const response = proxy(
+      new NextRequest(`http://localhost:3000${path}`, {
+        headers: { "accept-language": "zh-CN" },
+      })
+    )
+    expect(response.status).toBe(404)
+    expect(response.headers.get("Content-Type")).toContain("text/plain")
+  }
+})
