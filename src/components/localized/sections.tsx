@@ -1,0 +1,243 @@
+import type { Locale } from "@/i18n/config"
+import { getContent } from "@/i18n/content"
+import { getDictionary } from "@/i18n/dictionaries"
+
+import { Markdown } from "@/components/markdown"
+import { CONTACT } from "@/features/portfolio/data/career"
+
+export function Section({
+  id,
+  title,
+  number,
+  children,
+}: {
+  id: string
+  title: string
+  number?: string
+  children: React.ReactNode
+}) {
+  return (
+    <section className="zx-section" id={id}>
+      <header className="zx-section-heading">
+        {number && (
+          <span className="zx-index" aria-hidden>
+            {number}
+          </span>
+        )}
+        <h2>{title}</h2>
+        <a className="zx-anchor" href={`#${id}`} aria-label={title}>
+          ↗
+        </a>
+      </header>
+      <div className="zx-section-content">{children}</div>
+    </section>
+  )
+}
+export function CvLink({ locale }: { locale: Locale }) {
+  return (
+    <a className="zx-button" href="/cv.docx" download="Zan_Xiao_CV.docx">
+      ↓ {getDictionary(locale).actions.cv}
+    </a>
+  )
+}
+export function Directions({ locale }: { locale: Locale }) {
+  const d = getDictionary(locale),
+    c = getContent(locale)
+  return (
+    <Section id="research" title={d.sections.directions} number="01">
+      <div className="zx-direction-grid">
+        {c.directions.map((item, i) => (
+          <article key={item.title}>
+            <span className="zx-index">{String(i + 1).padStart(2, "0")}</span>
+            <h3>{item.title}</h3>
+            <p>{item.detail}</p>
+            <Tags values={item.tags} />
+          </article>
+        ))}
+      </div>
+    </Section>
+  )
+}
+export function Tags({ values }: { values: string[] }) {
+  return (
+    <ul className="zx-tags">
+      {values.map((v) => (
+        <li key={v}>{v}</li>
+      ))}
+    </ul>
+  )
+}
+export function Projects({
+  locale,
+  all = false,
+}: {
+  locale: Locale
+  all?: boolean
+}) {
+  const d = getDictionary(locale),
+    c = getContent(locale)
+  return (
+    <Section
+      id="projects"
+      title={all ? d.sections.allProjects : d.sections.projects}
+      number="02"
+    >
+      <div className="zx-projects">
+        {c.projects.map((p, i) => (
+          <article className="zx-project" key={p.id}>
+            <div className="zx-project-meta">
+              <span className="zx-index">{String(i + 1).padStart(2, "0")}</span>
+              <span>{p.period}</span>
+            </div>
+            <h3>{p.title}</h3>
+            <p>{p.summary}</p>
+            <Tags values={p.skills} />
+            <details open={all || i < 2}>
+              <summary>{d.sections.details}</summary>
+              <p className="zx-preline">
+                {p.description
+                  .replace(/\[(Source|源码)\]\([^)]*\)/g, "")
+                  .trim()}
+              </p>
+            </details>
+            {p.link && (
+              <a
+                className="zx-text-link"
+                href={p.link}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {d.actions.source} ↗
+              </a>
+            )}
+          </article>
+        ))}
+      </div>
+    </Section>
+  )
+}
+export function Publications({ locale }: { locale: Locale }) {
+  const d = getDictionary(locale),
+    c = getContent(locale)
+  return (
+    <Section id="publications" title={d.sections.publications} number="03">
+      <ol className="zx-paper-list">
+        {c.publications.map((p, i) => (
+          <li key={p.title}>
+            <span className="zx-index">{String(i + 1).padStart(2, "0")}</span>
+            <div>
+              <h3>
+                {p.url ? (
+                  <a href={p.url} target="_blank" rel="noopener noreferrer">
+                    {p.title} ↗
+                  </a>
+                ) : (
+                  p.title
+                )}
+              </h3>
+              <p>{p.authors}</p>
+              <p>
+                {p.venue} · {p.date}
+              </p>
+              {p.note && <p>{p.note}</p>}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </Section>
+  )
+}
+export function Experience({ locale }: { locale: Locale }) {
+  const d = getDictionary(locale),
+    c = getContent(locale)
+  return (
+    <Section id="experience" title={d.sections.experience} number="04">
+      <div className="zx-timeline">
+        {c.experience.map((p) => (
+          <article key={p.role}>
+            <div className="zx-project-meta">{p.period}</div>
+            <h3>{p.role}</h3>
+            <strong>{p.company}</strong>
+            <p className="zx-preline">{p.description}</p>
+            <Tags values={p.skills} />
+          </article>
+        ))}
+      </div>
+    </Section>
+  )
+}
+export function Education({ locale }: { locale: Locale }) {
+  const d = getDictionary(locale),
+    c = getContent(locale)
+  return (
+    <>
+      <Section id="education" title={d.sections.education} number="05">
+        {c.education.map((p) => (
+          <article key={p.school}>
+            <div className="zx-project-meta">{p.period}</div>
+            <h3>{p.school}</h3>
+            <strong>{p.degree}</strong>
+            <div className="zx-markdown">
+              <Markdown>{p.detail}</Markdown>
+            </div>
+          </article>
+        ))}
+      </Section>
+      <Section id="skills" title={d.sections.skills}>
+        <Tags values={c.skills} />
+      </Section>
+    </>
+  )
+}
+export function About({ locale }: { locale: Locale }) {
+  const d = getDictionary(locale),
+    c = getContent(locale)
+  return (
+    <>
+      <Section id="about" title={d.sections.about} number="06">
+        {c.about.map((p, i) => (
+          <div key={i}>
+            <Markdown>{p}</Markdown>
+          </div>
+        ))}
+      </Section>
+      {c.awards.length > 0 && (
+        <Section id="honours" title={d.sections.awards}>
+          <details>
+            <summary>
+              {c.awards.length} {d.sections.entries}
+            </summary>
+            <ul className="zx-awards">
+              {c.awards.map((p, i) => (
+                <li key={`${p.title}-${i}`}>
+                  <span className="zx-project-meta">{p.date}</span>
+                  <h3>{p.title}</h3>
+                  {p.detail && <p>{p.detail}</p>}
+                </li>
+              ))}
+            </ul>
+          </details>
+        </Section>
+      )}
+    </>
+  )
+}
+export function Contact({ locale }: { locale: Locale }) {
+  const d = getDictionary(locale)
+  return (
+    <Section id="contact" title={d.sections.contact} number="08">
+      <p className="zx-contact-lead">{d.sections.contactText}</p>
+      <div className="zx-contact-links">
+        <a href={`mailto:${CONTACT.email}`}>{CONTACT.email} ↗</a>
+        <a href={CONTACT.github} target="_blank" rel="noopener noreferrer">
+          {d.actions.github} / xz1028 ↗
+        </a>
+        <a href={`tel:${CONTACT.phone.replace(/\s/g, "")}`}>
+          {d.sections.phone} / {CONTACT.phone}
+        </a>
+        <span>{d.sections.location}</span>
+      </div>
+      <CvLink locale={locale} />
+    </Section>
+  )
+}

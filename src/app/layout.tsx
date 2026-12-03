@@ -1,7 +1,12 @@
 import "@/styles/globals.css"
+import "@/styles/zx.css"
 
 import type { Metadata, Viewport } from "next"
+import { headers } from "next/headers"
 import Script from "next/script"
+import { isLocale } from "@/i18n/config"
+import { getDictionary } from "@/i18n/dictionaries"
+import { I18nProvider } from "@/i18n/provider"
 import { GoogleTagManager } from "@next/third-parties/google"
 import { NuqsAdapter } from "nuqs/adapters/next/app"
 import type { WebSite, WithContext } from "schema-dts"
@@ -127,13 +132,20 @@ export const viewport: Viewport = {
   themeColor: META_THEME_COLORS.light,
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
+  const requestedLocale = (await headers()).get("x-zx-locale")
+  const locale = isLocale(requestedLocale) ? requestedLocale : "en"
+  const dictionary = getDictionary(locale)
   return (
-    <html lang="zh-CN" className={fontVariables} suppressHydrationWarning>
+    <html
+      lang={locale === "zh" ? "zh-CN" : "en"}
+      className={fontVariables}
+      suppressHydrationWarning
+    >
       <head>
         <script
           type="text/javascript"
@@ -180,9 +192,11 @@ export default function RootLayout({
       )}
 
       <body>
-        <Providers>
-          <NuqsAdapter>{children}</NuqsAdapter>
-        </Providers>
+        <I18nProvider locale={locale} dictionary={dictionary}>
+          <Providers>
+            <NuqsAdapter>{children}</NuqsAdapter>
+          </Providers>
+        </I18nProvider>
       </body>
     </html>
   )
