@@ -23,7 +23,7 @@ export const USER: User = {
   jobs: [],
   about: `I'm Zan Xiao, a final-year electrical engineering and automation student at Changsha University of Science and Technology. I am looking for a research assistant position or a graduate engineering role where power systems, renewable energy and data-driven methods meet.
 
-My research focuses on wind power interval forecasting and reliability assessment of integrated energy systems under extreme weather. I have published a first-author paper at ACPEE 2026, with an extended journal version under revision, and I currently assist on two funded research projects at CSUST.
+My research focuses on wind power interval forecasting and reliability assessment of integrated energy systems under extreme weather. I have published a first-author paper at ACPEE 2026, with an extended journal version revised and resubmitted to Electric Power Systems Research, and I currently assist on two funded research projects at CSUST.
 
 Alongside research, I build software that makes engineering work more reproducible: a [LangGraph resume–job matching workbench](https://github.com/xz1028/resume-mass-apply), a [Function Calling task agent](https://github.com/xz1028/todo-agent-xiaoming), and analysis workflows in Python, SQL and MATLAB/Simulink.
 
