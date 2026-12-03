@@ -1,10 +1,9 @@
 "use client"
 
-import { ProgressProvider } from "@bprogress/next/app"
 import { Provider as JotaiProvider } from "jotai"
+import { MotionConfig } from "motion/react"
 import { ThemeProvider } from "next-themes"
 
-import { Toaster } from "@/components/ui/toast"
 import { TooltipProvider } from "@/components/ui/tooltip"
 
 export function Providers({ children }: { children: React.ReactNode }) {
@@ -18,16 +17,9 @@ export function Providers({ children }: { children: React.ReactNode }) {
         defaultTheme="system"
         attribute="class"
       >
-        <ProgressProvider
-          color="var(--foreground)"
-          height="2px"
-          delay={500}
-          options={{ showSpinner: false }}
-        >
+        <MotionConfig reducedMotion="user">
           <TooltipProvider>{children}</TooltipProvider>
-        </ProgressProvider>
-
-        <Toaster />
+        </MotionConfig>
       </ThemeProvider>
     </JotaiProvider>
   )

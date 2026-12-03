@@ -170,28 +170,6 @@ export default async function RootLayout({
           since we found the regular `<script>` tag to not execute when rendering a not-found page.
          */}
         <Script src={`data:text/javascript;base64,${btoa(darkModeScript)}`} />
-        <script
-          type="text/javascript"
-          dangerouslySetInnerHTML={{
-            __html: `
-              try {
-                var value = localStorage.getItem('avatarLights');
-                document.documentElement.dataset.avatarLights = JSON.parse(value || '"on"');
-              } catch(_) {}
-            `,
-          }}
-        />
-        <script
-          type="text/javascript"
-          dangerouslySetInnerHTML={{
-            __html: `
-              try {
-                var value = localStorage.getItem('sidebarOpen');
-                document.documentElement.dataset.sidebarOpen = JSON.parse(value || 'true');
-              } catch(_) {}
-            `,
-          }}
-        />
         <JsonLdScript data={getWebSiteJsonLd(locale)} />
         <link
           rel="alternate"

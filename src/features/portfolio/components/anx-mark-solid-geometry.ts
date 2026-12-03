@@ -16,3 +16,9 @@ export const GLYPH_PATH =
 export function getLayers() {
   return Array.from({ length: STEPS + 1 }, (_, i) => 1 - i / STEPS)
 }
+
+export function getPressOffset(reducedMotion: boolean) {
+  return reducedMotion
+    ? { x: 0, y: 0 }
+    : { x: DEPTH_X * PRESS_FRACTION, y: DEPTH_Y * PRESS_FRACTION }
+}

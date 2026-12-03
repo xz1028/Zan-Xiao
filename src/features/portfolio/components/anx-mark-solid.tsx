@@ -19,8 +19,8 @@ import {
   DEPTH_X,
   DEPTH_Y,
   getLayers,
+  getPressOffset,
   GLYPH_PATH,
-  PRESS_FRACTION,
   VIEW_HEIGHT,
   VIEW_WIDTH,
 } from "./anx-mark-solid-geometry"
@@ -165,12 +165,9 @@ export function AnxMarkSolid() {
         <motion.g
           variants={{
             normal: { x: 0, y: 0 },
-            pressed: {
-              x: DEPTH_X * PRESS_FRACTION,
-              y: DEPTH_Y * PRESS_FRACTION,
-            },
+            pressed: getPressOffset(Boolean(shouldReduceMotion)),
           }}
-          transition={transition}
+          transition={shouldReduceMotion ? { duration: 0 } : transition}
         >
           <path d={GLYPH_PATH} fill="var(--background)" />
           <path d={GLYPH_PATH} fill={`url(#${ids.facePattern})`} />

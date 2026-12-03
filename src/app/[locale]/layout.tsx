@@ -2,6 +2,7 @@ import { notFound } from "next/navigation"
 import { isLocale } from "@/i18n/config"
 import { getDictionary } from "@/i18n/dictionaries"
 
+import { Reveal } from "@/components/localized/reveal"
 import { Footer, Header } from "@/components/localized/shell"
 
 export default async function LocaleLayout({
@@ -24,6 +25,7 @@ export default async function LocaleLayout({
         {children}
       </main>
       <Footer locale={locale} />
+      <Reveal />
     </div>
   )
 }
