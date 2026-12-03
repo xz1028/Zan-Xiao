@@ -4,6 +4,7 @@ import { getDictionary } from "@/i18n/dictionaries"
 import { getDisplayedProjects } from "@/i18n/projects"
 import { getPublicationGroups } from "@/i18n/publications"
 
+import { CV } from "@/config/contact"
 import { Markdown } from "@/components/markdown"
 import { CONTACT } from "@/features/portfolio/data/career"
 
@@ -37,7 +38,7 @@ export function Section({
 }
 export function CvLink({ locale }: { locale: Locale }) {
   return (
-    <a className="zx-button" href="/cv.docx" download="Zan_Xiao_CV.docx">
+    <a className="zx-button" href={CV.href} download={CV.filename}>
       ↓ {getDictionary(locale).actions.cv}
     </a>
   )

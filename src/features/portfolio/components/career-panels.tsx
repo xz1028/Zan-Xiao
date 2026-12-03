@@ -1,5 +1,6 @@
 import { DownloadIcon, MailIcon, MapPinIcon, PhoneIcon } from "lucide-react"
 
+import { CV } from "@/config/contact"
 import { Button } from "@/components/ui/button"
 import { Tag } from "@/components/ui/tag"
 import {
@@ -16,9 +17,6 @@ import {
   RA_HIGHLIGHTS,
   RESEARCH_DIRECTIONS,
 } from "@/features/portfolio/data/career"
-
-const CV_HREF = "/cv.docx"
-const CV_FILENAME = "Zan_Xiao_CV.docx"
 
 export function ResumeButton({
   size = "default",
@@ -37,7 +35,7 @@ export function ResumeButton({
       variant={variant}
       className={className}
       aria-label={iconOnly ? "Download CV" : undefined}
-      render={<a href={CV_HREF} download={CV_FILENAME} />}
+      render={<a href={CV.href} download={CV.filename} />}
     >
       <DownloadIcon />
       {!iconOnly && "Download CV"}

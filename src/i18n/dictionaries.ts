@@ -32,7 +32,7 @@ const en = {
     papers: "Read publications",
   },
   actions: {
-    cv: "English CV · DOCX",
+    cv: "English CV · PDF",
     email: "Email me",
     github: "GitHub",
     source: "View source",
@@ -119,7 +119,7 @@ const zh: Dictionary = {
     papers: "查看论文",
   },
   actions: {
-    cv: "英文简历 · DOCX",
+    cv: "英文简历 · PDF",
     email: "邮件联系",
     github: "GitHub",
     source: "查看源码",

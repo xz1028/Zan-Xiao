@@ -50,7 +50,7 @@ const content: Record<Locale, PortfolioContent> = {
       "我是肖赞，就读于长沙理工大学电气工程及其自动化专业，目前处于本科毕业年级。我希望寻找电力系统、可再生能源与数据驱动方法交叉方向的科研助理或应届工程岗位。",
       "我的研究关注风电功率区间预测，以及极端天气下综合能源系统的可靠性评估。我已在 ACPEE 2026 发表一篇第一作者论文，其扩展期刊稿已向 Electric Power Systems Research 修改后重投，目前还在长沙理工大学参与两项有经费支持的科研项目。",
       "科研之外，我也开发帮助工程工作复现的软件，包括 [LangGraph 简历—岗位匹配工作台](https://github.com/xz1028/resume-mass-apply)、[Function Calling 任务智能体](https://github.com/xz1028/todo-agent-xiaoming)，以及使用 Python、SQL 和 MATLAB/Simulink 的分析流程。",
-      "我重视清晰的文档、严谨的实验，以及能交接给他人使用的工具。[英文简历](/cv.docx)记录了完整经历，这个网站则以便于浏览的方式呈现其中的重点。",
+      "我重视清晰的文档、严谨的实验，以及能交接给他人使用的工具。[英文简历](/ZX-CV.pdf)记录了完整经历，这个网站则以便于浏览的方式呈现其中的重点。",
     ],
     directions: [
       {
@@ -373,7 +373,7 @@ const content: Record<Locale, PortfolioContent> = {
       "I'm Zan Xiao, a final-year electrical engineering and automation student at Changsha University of Science and Technology. I am looking for a research assistant position or a graduate engineering role where power systems, renewable energy and data-driven methods meet.",
       "My research focuses on wind power interval forecasting and reliability assessment of integrated energy systems under extreme weather. I have published a first-author paper at ACPEE 2026, with an extended journal version revised and resubmitted to Electric Power Systems Research, and I currently assist on two funded research projects at CSUST.",
       "Alongside research, I build software that makes engineering work more reproducible: a [LangGraph resume–job matching workbench](https://github.com/xz1028/resume-mass-apply), a [Function Calling task agent](https://github.com/xz1028/todo-agent-xiaoming), and analysis workflows in Python, SQL and MATLAB/Simulink.",
-      "I value clear documentation, careful experiments and tools that can be handed to someone else. My [English CV](/cv.docx) has the full background; this site is a shorter, navigable version of it.",
+      "I value clear documentation, careful experiments and tools that can be handed to someone else. My [English CV](/ZX-CV.pdf) has the full background; this site is a shorter, navigable version of it.",
     ],
     directions: [
       {

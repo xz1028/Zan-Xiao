@@ -12,7 +12,7 @@ export function Markdown(props: React.ComponentProps<typeof MarkdownAsync>) {
       remarkPlugins={[remarkGfm]}
       rehypePlugins={[
         rehypeRaw,
-        [rehypeExternalLinks, { target: "_blank", rel: "nofollow noopener" }],
+        [rehypeExternalLinks, { target: "_blank", rel: "noopener noreferrer" }],
         [rehypeAddQueryParams, UTM_PARAMS],
       ]}
       {...props}

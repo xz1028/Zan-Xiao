@@ -15,6 +15,7 @@ import {
   Section,
 } from "@/components/localized/sections"
 import { AnxMarkSolid } from "@/features/portfolio/components/anx-mark-solid"
+import { CONTACT } from "@/features/portfolio/data/career"
 
 export async function generateMetadata({ params }: LocaleParams) {
   return pageMetadata(await pageLocale(params), "home")
@@ -45,6 +46,9 @@ export default async function Home({ params }: LocaleParams) {
               {d.hero.papers}
             </a>
             <CvLink locale={locale} />
+            <a className="zx-button" href={`mailto:${CONTACT.email}`}>
+              {d.actions.email} ↗
+            </a>
           </div>
         </div>
       </section>

@@ -27,7 +27,7 @@ My research focuses on wind power interval forecasting and reliability assessmen
 
 Alongside research, I build software that makes engineering work more reproducible: a [LangGraph resume–job matching workbench](https://github.com/xz1028/resume-mass-apply), a [Function Calling task agent](https://github.com/xz1028/todo-agent-xiaoming), and analysis workflows in Python, SQL and MATLAB/Simulink.
 
-I value clear documentation, careful experiments and tools that can be handed to someone else. My [English CV](/cv.docx) has the full background; this site is a shorter, navigable version of it.`,
+I value clear documentation, careful experiments and tools that can be handed to someone else. My [English CV](/ZX-CV.pdf) has the full background; this site is a shorter, navigable version of it.`,
   avatar: "/images/zan-avatar.svg",
   avatarSketch: "/images/zan-avatar.svg",
   ogImage: `/og/simple?title=Zan%20Xiao&description=${encodeURIComponent(BIO)}`,

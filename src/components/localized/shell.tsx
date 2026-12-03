@@ -1,8 +1,10 @@
 import type { Locale } from "@/i18n/config"
 import { getDictionary } from "@/i18n/dictionaries"
 
+import { GitHubIcon } from "@/components/icons"
 import { SiteFooterInteractiveLogotype } from "@/components/site-footer-brand"
 import { ThemeToggle } from "@/components/theme-toggle"
+import { CONTACT } from "@/features/portfolio/data/career"
 
 import { LanguageToggle } from "./controls"
 
@@ -22,6 +24,15 @@ export function Header({ locale }: { locale: Locale }) {
           ))}
         </nav>
         <div className="zx-controls">
+          <a
+            className="zx-control"
+            href={CONTACT.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={d.actions.github}
+          >
+            <GitHubIcon className="size-4" aria-hidden />
+          </a>
           <LanguageToggle />
           <ThemeToggle />
         </div>
