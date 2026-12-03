@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Zan Xiao monogram">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#18181b"/>
+      <stop offset="1" stop-color="#3f3f46"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#bg)"/>
+  <g fill="#fafafa">
+    <path d="M60 100h130v26H60zM164 126h26v26h-26zM138 152h26v26h-26zM112 178h26v26h-26zM86 204h26v26H86zM60 230h26v26H60zM60 256h130v26H60z"/>
+    <path d="M210 100h32v26h-32zM308 100h32v26h-32zM232 126h32v26h-32zM286 126h32v26h-32zM254 152h32v26h-32zM254 178h32v26h-32zM232 204h32v26h-32zM286 204h32v26h-32zM210 230h32v26h-32zM308 230h32v26h-32zM210 256h32v26h-32zM308 256h32v26h-32z"/>
+  </g>
+</svg>

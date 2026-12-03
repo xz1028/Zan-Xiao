@@ -1,0 +1,24 @@
+---
+title: Short-term wind power interval prediction with JSD and CNN-BiGRU
+description: Why a point forecast is not enough, and how distribution-aware loss and sequence modelling were combined in my ACPEE 2026 paper.
+createdAt: 2026-11-20
+updatedAt: 2026-11-20
+---
+
+Wind power is variable, and a single predicted number hides how uncertain that prediction is. For grid operators, an interval can be more useful than a point estimate: it says something about the range of outcomes they should be ready for.
+
+## The problem
+
+My first-author work asks how to produce short-term wind power intervals that are both sharp enough to be useful and reliable enough to trust. A naive interval can be wide enough to cover everything, which technically achieves coverage but tells the operator very little.
+
+## The approach
+
+The model combines a CNN-BiGRU backbone with an attention mechanism to capture local patterns and longer sequential dependencies in wind power time series. A JSD-guided DIQR objective is used so the predicted intervals better reflect the shape of the underlying distribution rather than only optimising a point error.
+
+Data restoration with BiLSTM-GAN was also explored as a preprocessing step, since missing or corrupted measurements are common in real operational data.
+
+## What came out of it
+
+A version of this work was presented at the 11th Asia Conference on Power and Electrical Engineering (ACPEE 2026) in Macao and indexed by Ei Compendex and Scopus. An extended journal version is under revision for Electric Power Systems Research.
+
+The broader lesson: evaluation needs to look at interval quality, not just error magnitude. A model that scores well on a point metric can still produce intervals that are misleading in operation.

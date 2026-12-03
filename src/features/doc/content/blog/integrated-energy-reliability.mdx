@@ -1,0 +1,20 @@
+---
+title: Reliability assessment under freezing conditions
+description: Modelling electricity-gas-heat coupled systems and running Monte Carlo simulations for extreme-weather reliability analysis.
+createdAt: 2026-10-28
+updatedAt: 2026-10-28
+---
+
+Extreme cold is a stress test for integrated energy systems. Electricity, gas and heat networks are coupled, so a failure in one layer can propagate into the others. My current research assistant work looks at operational reliability under low-temperature freezing conditions.
+
+## What the work involves
+
+The system is modelled in MATLAB/Simulink as an electricity-gas-heat coupled network. Meteorological and operational data are processed with Python, then fed into Monte Carlo simulations across different freezing scenarios.
+
+The output is not a single reliability number but a set of comparisons: how performance changes under different weather assumptions, which components dominate risk, and what mitigation strategies are worth testing next.
+
+## Why the data work matters
+
+Raw operational data is messy. Anomaly detection and missing-value imputation are prerequisites for meaningful simulation, especially when the event of interest is rare. In related load-forecasting work for green power parks, the same preprocessing step turned out to be as important as the model choice.
+
+The research is funded by the Natural Science Foundation of Hunan Province (2026JJ80510).
