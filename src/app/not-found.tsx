@@ -1,10 +1,2 @@
-import { NotFound as PageNotFound } from "@/components/not-found"
-
-export const metadata = {
-  title: "Page Not Found",
-  robots: { index: false, follow: false },
-}
-
-export default function NotFound() {
-  return <PageNotFound />
-}
+export { default } from "./[locale]/not-found"
+export const metadata = { robots: { index: false, follow: false } }

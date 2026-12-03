@@ -21,5 +21,9 @@ export function proxy(request: NextRequest) {
   return response
 }
 export const config = {
-  matcher: ["/((?!api|_next|og|vcard|blog/rss|.*\\..*).*)"],
+  matcher: [
+    "/zh/:path*",
+    "/en/:path*",
+    "/((?!api|_next|og|vcard|blog/rss|.*\\..*).*)",
+  ],
 }

@@ -7,6 +7,7 @@ import { ThemeToggle } from "@/components/theme-toggle"
 import { CONTACT } from "@/features/portfolio/data/career"
 
 import { LanguageToggle } from "./controls"
+import { Navigation } from "./navigation"
 
 export function Header({ locale }: { locale: Locale }) {
   const d = getDictionary(locale)
@@ -16,13 +17,7 @@ export function Header({ locale }: { locale: Locale }) {
         <a className="zx-signature" href={`/${locale}`} aria-label={d.nav.home}>
           {d.brand.initials}
         </a>
-        <nav aria-label={d.nav.label} className="zx-nav">
-          {(["research", "career", "blog", "contact"] as const).map((key) => (
-            <a key={key} href={`/${locale}/${key}`}>
-              {d.nav[key]}
-            </a>
-          ))}
-        </nav>
+        <Navigation />
         <div className="zx-controls">
           <a
             className="zx-control"

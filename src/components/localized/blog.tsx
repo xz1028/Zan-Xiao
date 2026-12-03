@@ -1,9 +1,9 @@
 "use client"
 
-import { useState } from "react"
 import type { Locale } from "@/i18n/config"
 import { getDictionary } from "@/i18n/dictionaries"
 import type { getPosts } from "@/i18n/posts"
+import { useQueryState } from "nuqs"
 
 export function BlogList({
   locale,
@@ -15,7 +15,7 @@ export function BlogList({
   searchable?: boolean
 }) {
   const d = getDictionary(locale),
-    [query, setQuery] = useState("")
+    [query, setQuery] = useQueryState("q", { defaultValue: "" })
   const shown = posts.filter((p) =>
     `${p.title} ${p.description} ${p.content}`
       .toLocaleLowerCase(locale)
