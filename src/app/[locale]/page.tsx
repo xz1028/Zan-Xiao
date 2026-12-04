@@ -1,6 +1,7 @@
 import { getDictionary } from "@/i18n/dictionaries"
 import { pageLocale, pageMetadata, type LocaleParams } from "@/i18n/page"
 
+import { ScrollIntro } from "@/components/localized/scroll-intro"
 import {
   About,
   Awards,
@@ -28,14 +29,13 @@ export default async function Home({ params }: LocaleParams) {
           <AnxMarkSolid />
           <figcaption>{d.brand.figure}</figcaption>
         </figure>
-        <div className="zx-hero-copy">
-          <p className="zx-eyebrow">{d.hero.eyebrow}</p>
-          <h1>
-            {d.brand.name}
-            <span>{d.hero.title}</span>
-          </h1>
-          <p className="zx-intro">{d.hero.intro}</p>
-          <p className="zx-hero-detail">{d.hero.detail}</p>
+        <ScrollIntro
+          name={d.brand.name}
+          eyebrow={d.hero.eyebrow}
+          detail={d.hero.detail}
+          stories={d.hero.stories}
+          scrollHint={d.hero.scrollHint}
+        >
           <div className="zx-actions">
             <a className="zx-button zx-button-primary" href="#projects">
               {d.hero.projects} ↗
@@ -48,7 +48,7 @@ export default async function Home({ params }: LocaleParams) {
               {d.actions.email} ↗
             </a>
           </div>
-        </div>
+        </ScrollIntro>
       </section>
       <About locale={locale} />
       <Projects locale={locale} />

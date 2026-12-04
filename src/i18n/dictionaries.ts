@@ -22,14 +22,32 @@ const en = {
     close: "Close navigation",
   },
   hero: {
-    eyebrow: "Electrical engineering · Applied AI",
-    title: "Connecting energy systems with intelligent tools.",
+    eyebrow: "AI research · Electrical engineering",
+    title: "AI research and engineering software.",
     intro:
-      "I'm Zan Xiao, an electrical engineering undergraduate working on renewable forecasting, energy system reliability and AI applications.",
+      "I am Zan Xiao, a final-year electrical engineering student interested in AI research broadly and AI–electrical engineering interdisciplinary research.",
     detail:
       "Changsha University of Science and Technology · Expected graduation 2027",
     projects: "Explore projects",
     papers: "Read publications",
+    scrollHint: "Scroll to explore",
+    stories: [
+      {
+        label: "AI interests",
+        title: "AI research, broadly.",
+        text: "Exploring AI-focused research—including recursive self-improvement (RSI)—and its intersection with electrical engineering.",
+      },
+      {
+        label: "Research",
+        title: "Deep learning for energy systems.",
+        text: "Short-term wind power interval forecasting and integrated energy system reliability under extreme weather.",
+      },
+      {
+        label: "Software",
+        title: "AI-assisted engineering software.",
+        text: "LangGraph workflows, Function Calling agents, and reproducible analysis tools others can extend.",
+      },
+    ],
   },
   actions: {
     cv: "English CV · PDF",
@@ -124,13 +142,31 @@ const zh: Dictionary = {
     close: "关闭导航",
   },
   hero: {
-    eyebrow: "电气工程 · 人工智能应用",
-    title: "用数据理解能源，用 AI 构建工具。",
+    eyebrow: "AI 研究 · 电气工程",
+    title: "探索 AI，构建工程软件。",
     intro:
-      "我是肖赞，一名电气工程及其自动化本科生，关注新能源预测、综合能源系统可靠性与 AI 应用开发。",
+      "我是肖赞，长沙理工大学电气工程及其自动化专业本科毕业年级学生，关注广义 AI 研究与 AI–电气工程交叉研究。",
     detail: "长沙理工大学 · 预计 2027 年毕业",
     projects: "查看项目",
     papers: "查看论文",
+    scrollHint: "向下滚动，继续了解",
+    stories: [
+      {
+        label: "AI 兴趣",
+        title: "探索广义人工智能。",
+        text: "关注 AI 本身的研究方向，例如递归自我改进（RSI），以及 AI 与电气工程的交叉研究。",
+      },
+      {
+        label: "科研",
+        title: "用深度学习研究能源系统。",
+        text: "研究短期风电功率区间预测，以及极端天气下综合能源系统的可靠性。",
+      },
+      {
+        label: "软件",
+        title: "构建 AI 辅助工程软件。",
+        text: "开发 LangGraph 工作流、Function Calling 智能体，以及可复现、便于他人扩展的分析工具。",
+      },
+    ],
   },
   actions: {
     cv: "英文简历 · PDF",

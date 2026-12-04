@@ -22,14 +22,14 @@ pnpm dev
 
 公开页面使用 `/zh` 或 `/en` 语言前缀：
 
-| 中文              | 英文              | 内容                  |
-| ----------------- | ----------------- | --------------------- |
-| `/zh`             | `/en`             | 首页、研究与工程概览  |
-| `/zh/research`    | `/en/research`    | 研究方向与论文        |
-| `/zh/career`      | `/en/career`      | 经历与职业方向        |
-| `/zh/contact`     | `/en/contact`     | 直接联系方式与英文 CV |
-| `/zh/blog`        | `/en/blog`        | 文章列表与搜索        |
-| `/zh/blog/<slug>` | `/en/blog/<slug>` | 对应语言的文章正文    |
+| 中文              | 英文              | 内容                     |
+| ----------------- | ----------------- | ------------------------ |
+| `/zh`             | `/en`             | 首页、完整项目与经历概览 |
+| `/zh/research`    | `/en/research`    | 研究方向与论文           |
+| `/zh/career`      | `/en/career`      | 经历与职业方向           |
+| `/zh/contact`     | `/en/contact`     | 直接联系方式与英文 CV    |
+| `/zh/blog`        | `/en/blog`        | 文章列表与搜索           |
+| `/zh/blog/<slug>` | `/en/blog/<slug>` | 对应语言的文章正文       |
 
 无语言前缀入口根据已保存选择、浏览器语言和英文兜底选择语言。现有未启用的演示、赞助、评价与作品集不作为公开导航内容。媒体与作品集本轮只做规划，见 [docs/media-options.md](docs/media-options.md) 和 [docs/portfolio-plan.md](docs/portfolio-plan.md)。
 
@@ -49,6 +49,10 @@ pnpm dev
 | ZX 几何                                    | `src/features/portfolio/components/anx-mark-solid-geometry.ts` |
 
 `src/features/doc/content/blog/*.mdx` 和其他旧数据入口仍服务部分既有内容工具；修改它们不等于修改当前双语页面正文。维护时先查看当前页面的实际 import，避免两套数据不同步。未确认日期、指标、链接与论文状态应留空或明确标记，不能补造。
+
+2026-12-04：首页按 About & Education、Selected projects、Publications、Research and intern experience、Tech stack、SELECTED AWARDS & HONORS、LEADERSHIP & EXTRA-CURRICULAR ACTIVITIES、Let's connect 排列，展示全部 8 个 CV 项目与 5 项活动。首页及主导航暂不展示笔记，原文章链接保留。
+
+论文状态以用户 2026-12-04 提供的新 About 为准：EPSR 文章标记为已发表，未补造日期或 DOI。下载的原 PDF 仍保留原有“修改后重投”表述，待用户提供更新文件后替换。
 
 英文简历已替换为 `public/ZX-CV.pdf`，与用户提供的更新版 PDF 字节一致。所有活动下载入口已更新，旧 DOCX 已从工作树移除；基础版 Git 历史保留。下载配置见 `src/config/contact.ts`。
 
@@ -81,3 +85,5 @@ pnpm check-types
 共享根布局为 HTML lang 读取 Proxy 传入的语言头，因此公开 HTML 使用按请求服务端渲染。字典正文直接存在于服务端响应中；本轮没有把它标成静态生成。
 
 三主题复用 next-themes，默认 system。Motion 全局遵循系统减少动画偏好，滚动 reveal 只应用到屏幕外内容；没有 JavaScript 时正文直接可见。未配置的外部统计不参与首页渲染，字体沿用本地可用资源。
+
+首屏短句由 `src/components/localized/scroll-intro.tsx` 根据页面滚动切换，文案位于双语字典的 `hero.stories`。固定区只在足够高的视口启用；短视口、减少动画偏好或无 JavaScript 时按普通文档流呈现全部短句。巨大 ZX 的几何与交互动效保持。
