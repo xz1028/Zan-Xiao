@@ -3,9 +3,9 @@ import { USER } from "@/features/portfolio/data/user"
 
 export { MAIN_NAV, MOBILE_NAV } from "./navigation"
 
-// The production origin is not confirmed. Set it explicitly when deploying.
+// Explicit local or preview origins can override the published site.
 const SITE_URL = new URL(
-  process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"
+  process.env.NEXT_PUBLIC_APP_URL || "https://zanxiao.top"
 ).origin
 
 export const SITE_DOMAIN = new URL(SITE_URL).hostname

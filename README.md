@@ -2,11 +2,11 @@
 
 肖赞（Zan Xiao）的 AI × 电气工程个人主页，用于整理研究方向、项目、论文、经历与联系方式。网站在开源项目基础上逐步定制，保留巨大 ZX、工程线框与黑白视觉；来源和许可集中记录在 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) 与 [LICENSE](LICENSE)。
 
-源代码仓库：[xz1028/Zan-Xiao](https://github.com/xz1028/Zan-Xiao)。正式域名和线上部署尚未核实；仓库地址不是网站部署地址。
+源代码仓库：[xz1028/Zan-Xiao](https://github.com/xz1028/Zan-Xiao)。正式网站：[zanxiao.top](https://zanxiao.top)，部署于腾讯云。更新流程见[维护说明](docs/maintenance.md)。
 
 ## 本地运行
 
-使用项目现有 Node.js / pnpm 环境和锁文件，不需要升级依赖。
+使用 Node.js 24.11.0、pnpm 12.4.2 和现有锁文件，不需要升级依赖。腾讯云构建配置在 `edgeone.json`，GitHub CI 使用相同 Node 版本；不使用会触发平台额外下载的 `.nvmrc`。
 
 ```bash
 pnpm install --frozen-lockfile
@@ -14,7 +14,7 @@ cp .env.example .env.local
 pnpm dev
 ```
 
-打开 <http://localhost:3000>。`NEXT_PUBLIC_APP_URL` 默认也是该本地地址；部署时必须将它设置为实际网站的完整 HTTPS origin。`src/config/site.ts` 由该变量统一生成站点 URL 与域名，无需再手动同步一个硬编码域名。若采用自定义开发域名，需与 `next.config.ts` 的 `allowedDevOrigins` 一致。
+打开 <http://localhost:3000>。复制的 `.env.example` 将 `NEXT_PUBLIC_APP_URL` 设置为本地地址；腾讯云生产环境应设置为 `https://zanxiao.top`，保存后重新构建部署。未配置该变量时回落正式域名，避免生成 localhost 的规范链接和站点地图。`src/config/site.ts` 统一生成站点 URL 与域名。若采用自定义开发域名，需与 `next.config.ts` 的 `allowedDevOrigins` 一致。
 
 技术栈为 Next.js 16.3.5（App Router）、React 19、TypeScript、Tailwind CSS v4、MDX、Motion 和 Vitest。
 
