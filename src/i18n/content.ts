@@ -60,6 +60,7 @@ const content: Record<Locale, PortfolioContent> = {
       "我的研究聚焦于深度学习驱动的短期风电功率区间预测，以及极端天气下综合能源系统的可靠性评估。在风电预测中，我结合 JSD 引导的 DIQR 与 CNN-BiGRU。我已在 ACPEE 2026 发表一篇第一作者论文，并在 *Electric Power Systems Research* 发表题为 *Research on Short-Term Power Interval Prediction for Wind Power Based on JSD-Guided DIQR and CNN-BiGRU* 的论文。目前，我在长沙理工大学参与两项有经费支持的科研项目。",
       "科研之外，我也开发 AI 辅助工程软件，构建可复现、便于交接的工作流，包括 [LangGraph 简历—岗位匹配工作台](https://github.com/xz1028/resume-mass-apply)、[Function Calling 任务智能体](https://github.com/xz1028/todo-agent-xiaoming)，以及 Python、SQL、MATLAB/Simulink 分析流程。",
       "我重视清晰的文档、严谨的实验、可复现的评估，以及他人能够继续扩展的工具。[英文简历](/ZX-CV.pdf)记录了完整背景，这个网站则提供更精简、便于浏览的呈现。",
+      "我计划于 2027 年秋季（2027 Fall）赴香港攻读电气工程（EE）、电气与电子工程（EEE）或相关专业的硕士学位。欢迎就科研、项目合作或相关机会[与我联系](/zh/contact)。",
     ],
     directions: [
       {
@@ -428,6 +429,7 @@ const content: Record<Locale, PortfolioContent> = {
       "My research focuses on deep learning-driven short-term wind power interval forecasting and reliability assessment of integrated energy systems under extreme weather. In wind forecasting, I combine JSD-guided DIQR with CNN-BiGRU. I have a first-author paper at ACPEE 2026, and a paper titled *Research on Short-Term Power Interval Prediction for Wind Power Based on JSD-Guided DIQR and CNN-BiGRU* published in *Electric Power Systems Research*. I currently contribute to two funded projects at CSUST.",
       "Alongside research, I build AI-assisted engineering software for reproducible, hand-off-ready workflows, including a [LangGraph resume–job matching workbench](https://github.com/xz1028/resume-mass-apply), a [Function Calling task agent](https://github.com/xz1028/todo-agent-xiaoming), and Python/SQL/MATLAB/Simulink analysis workflows.",
       "I value clear documentation, careful experiments, reproducible evaluation, and tools others can extend. My [English CV](/ZX-CV.pdf) has the full background; this site is a shorter, navigable version.",
+      "I plan to pursue a master’s degree in Electrical Engineering (EE), Electrical and Electronic Engineering (EEE), or a related field in Hong Kong starting in Fall 2027. [Get in touch](/en/contact) if you would like to discuss research, projects, or opportunities.",
     ],
     directions: [
       {

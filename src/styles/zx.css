@@ -111,11 +111,6 @@
   font-size: 16px;
   color: var(--muted-foreground);
 }
-.zx-hero-detail {
-  margin-top: 12px;
-  font-size: 12px;
-  color: var(--muted-foreground);
-}
 .zx-actions {
   margin-top: 24px;
   display: flex;

@@ -326,6 +326,7 @@ export function Contact({ locale }: { locale: Locale }) {
       number="08"
     >
       <p className="zx-contact-lead">{d.sections.contactText}</p>
+      <p>{d.sections.contactPlan}</p>
       <div className="zx-contact-links">
         <a href={`mailto:${CONTACT.email}`}>{CONTACT.email} ↗</a>
         <a href={CONTACT.github} target="_blank" rel="noopener noreferrer">

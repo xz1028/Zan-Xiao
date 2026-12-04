@@ -26,8 +26,6 @@ const en = {
     title: "AI research and engineering software.",
     intro:
       "I am Zan Xiao, a final-year electrical engineering student interested in AI research broadly and AI–electrical engineering interdisciplinary research.",
-    detail:
-      "Changsha University of Science and Technology · Expected graduation 2027",
     projects: "Explore projects",
     papers: "Read publications",
     pauseIntro: "Pause introduction",
@@ -86,6 +84,8 @@ const en = {
     careerTitle: "From energy models to working systems.",
     blogTitle: "Notes from research and building.",
     contactTitle: "A direct way to reach me.",
+    contactPlan:
+      "I plan to pursue a master’s degree in Electrical Engineering (EE), Electrical and Electronic Engineering (EEE), or a related field in Hong Kong starting in Fall 2027.",
     contactText:
       "Open to research assistant roles, graduate engineering opportunities and collaboration at the intersection of AI and energy systems.",
     location: "Hunan, China",
@@ -149,7 +149,6 @@ const zh: Dictionary = {
     title: "探索 AI，构建工程软件。",
     intro:
       "我是肖赞，长沙理工大学电气工程及其自动化专业本科毕业年级学生，关注广义 AI 研究与 AI–电气工程交叉研究。",
-    detail: "长沙理工大学 · 预计 2027 年毕业",
     projects: "查看项目",
     papers: "查看论文",
     pauseIntro: "暂停介绍轮播",
@@ -208,6 +207,8 @@ const zh: Dictionary = {
     careerTitle: "从能源建模，到系统实现。",
     blogTitle: "记录研究与开发中的思考。",
     contactTitle: "直接联系我。",
+    contactPlan:
+      "我计划于 2027 年秋季（2027 Fall）赴香港攻读电气工程（EE）、电气与电子工程（EEE）或相关专业的硕士学位。",
     contactText:
       "寻找科研助理、应届工程岗位，以及 AI 与能源系统交叉方向的合作机会。",
     location: "中国湖南",

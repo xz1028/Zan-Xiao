@@ -32,7 +32,6 @@ export default async function Home({ params }: LocaleParams) {
         <AutoIntro
           name={d.brand.name}
           eyebrow={d.hero.eyebrow}
-          detail={d.hero.detail}
           stories={d.hero.stories}
           pauseLabel={d.hero.pauseIntro}
           resumeLabel={d.hero.resumeIntro}

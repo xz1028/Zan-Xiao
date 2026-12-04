@@ -13,7 +13,6 @@ interface IntroStory {
 export function AutoIntro({
   name,
   eyebrow,
-  detail,
   stories,
   pauseLabel,
   resumeLabel,
@@ -21,7 +20,6 @@ export function AutoIntro({
 }: {
   name: string
   eyebrow: string
-  detail: string
   stories: IntroStory[]
   pauseLabel: string
   resumeLabel: string
@@ -162,7 +160,6 @@ export function AutoIntro({
             </svg>
           </button>
         </div>
-        <p className="zx-hero-detail">{detail}</p>
         {children}
       </div>
     </div>
