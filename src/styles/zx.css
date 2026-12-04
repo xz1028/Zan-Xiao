@@ -751,3 +751,54 @@
     height: 19px;
   }
 }
+
+.zx-about-prose > div + div {
+  margin-top: 18px;
+}
+.zx-education {
+  margin-top: 30px;
+  padding-top: 26px;
+  border-top: 1px solid var(--border);
+  scroll-margin-top: 84px;
+}
+.zx-education strong,
+.zx-project-role {
+  display: block;
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 500;
+}
+.zx-project-contribution {
+  margin-top: 20px;
+}
+.zx-project-contribution h4 {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--muted-foreground);
+}
+.zx-experience-label {
+  padding: 3px 8px;
+  border: 1px solid var(--border);
+  color: var(--foreground);
+}
+[data-experience-kind="internship"] .zx-experience-label {
+  background: var(--foreground);
+  color: var(--background);
+}
+.zx-activities {
+  display: grid;
+  gap: 24px;
+}
+.zx-activities li + li {
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+.zx-other-outputs {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+.zx-other-outputs h4 {
+  margin-top: 12px;
+  font-size: 14px;
+}

@@ -11,6 +11,7 @@ export interface PortfolioContent {
   projects: {
     id: string
     title: string
+    role: string
     summary: string
     description: string
     period: string
@@ -27,6 +28,7 @@ export interface PortfolioContent {
     url?: string
   }[]
   experience: {
+    kind: "research" | "internship"
     company: string
     role: string
     period: string
@@ -40,18 +42,24 @@ export interface PortfolioContent {
     detail: string
   }[]
   skills: ToolkitSkill[]
-  awards: { title: string; date: string; detail?: string }[]
+  activities: {
+    id: string
+    role: string
+    organization: string
+    period: string
+  }[]
+  awards: { title: string; date: string; detail?: string; kind?: "copyright" }[]
 }
 
 const content: Record<Locale, PortfolioContent> = {
   zh: {
     summary:
-      "电气工程专业本科毕业年级学生，寻求电力系统、可再生能源与应用 AI 方向的科研助理和工程岗位。",
+      "电气工程及其自动化专业本科毕业年级学生，关注广义 AI 研究与 AI–电气工程交叉研究。",
     about: [
-      "我是肖赞，就读于长沙理工大学电气工程及其自动化专业，目前处于本科毕业年级。我希望寻找电力系统、可再生能源与数据驱动方法交叉方向的科研助理或应届工程岗位。",
-      "我的研究关注风电功率区间预测，以及极端天气下综合能源系统的可靠性评估。我已在 ACPEE 2026 发表一篇第一作者论文，其扩展期刊稿已向 Electric Power Systems Research 修改后重投，目前还在长沙理工大学参与两项有经费支持的科研项目。",
-      "科研之外，我也开发帮助工程工作复现的软件，包括 [LangGraph 简历—岗位匹配工作台](https://github.com/xz1028/resume-mass-apply)、[Function Calling 任务智能体](https://github.com/xz1028/todo-agent-xiaoming)，以及使用 Python、SQL 和 MATLAB/Simulink 的分析流程。",
-      "我重视清晰的文档、严谨的实验，以及能交接给他人使用的工具。[英文简历](/ZX-CV.pdf)记录了完整经历，这个网站则以便于浏览的方式呈现其中的重点。",
+      "我是肖赞，目前就读于长沙理工大学电气工程及其自动化专业，处于本科毕业年级。我的主要兴趣是广义的人工智能，既包括 AI 本身的研究方向（例如递归自我改进 RSI，但不限于此），也包括 AI 与电气工程的交叉研究。",
+      "我的研究聚焦于深度学习驱动的短期风电功率区间预测，以及极端天气下综合能源系统的可靠性评估。在风电预测中，我结合 JSD 引导的 DIQR 与 CNN-BiGRU。我已在 ACPEE 2026 发表一篇第一作者论文，并在 *Electric Power Systems Research* 发表题为 *Research on Short-Term Power Interval Prediction for Wind Power Based on JSD-Guided DIQR and CNN-BiGRU* 的论文。目前，我在长沙理工大学参与两项有经费支持的科研项目。",
+      "科研之外，我也开发 AI 辅助工程软件，构建可复现、便于交接的工作流，包括 [LangGraph 简历—岗位匹配工作台](https://github.com/xz1028/resume-mass-apply)、[Function Calling 任务智能体](https://github.com/xz1028/todo-agent-xiaoming)，以及 Python、SQL、MATLAB/Simulink 分析流程。",
+      "我重视清晰的文档、严谨的实验、可复现的评估，以及他人能够继续扩展的工具。[英文简历](/ZX-CV.pdf)记录了完整背景，这个网站则提供更精简、便于浏览的呈现。",
     ],
     directions: [
       {
@@ -83,6 +91,7 @@ const content: Record<Locale, PortfolioContent> = {
       {
         id: "resume-mass-apply",
         title: "简历—岗位匹配工作台",
+        role: "个人项目",
         summary:
           "基于 FastAPI 和 Vue 3 构建，通过 LangGraph 对简历与岗位描述进行匹配评分。",
         description:
@@ -94,6 +103,7 @@ const content: Record<Locale, PortfolioContent> = {
       {
         id: "todo-agent-xiaoming",
         title: "小明任务智能体",
+        role: "开源挑战项目扩展",
         summary: "在开源挑战项目基础上扩展，将自然语言转换为任务操作。",
         description:
           "基于 React、TypeScript 和 Express 扩展开源任务管理挑战项目，通过 Function Calling 接入 DeepSeek，支持任务查询、创建、更新与完成。\n\n实现服务端参数校验、JSON 持久化及父子任务状态联动，为批量删除加入确认，并处理模型超时与工具执行错误。\n\n[源码](https://github.com/xz1028/todo-agent-xiaoming)",
@@ -109,7 +119,8 @@ const content: Record<Locale, PortfolioContent> = {
       },
       {
         id: "wind-power-forecasting",
-        title: "风电功率智能测量",
+        title: "风电智测：基于 CNN-BiGRU-Attention 的风电功率预测方法与系统",
+        role: "团队负责人",
         summary: "基于 CNN-BiGRU-Attention 的风电功率预测方法与系统。",
         description:
           "担任科研竞赛项目负责人，统筹项目实施、团队协作、申报与技术文档。\n\n使用 BiLSTM-GAN 进行数据修复，协助搭建 CNN-BiGRU-Attention 模型并开展理论计算，主导仿真验证与性能分析。相关工作形成了一篇发表于 ACPEE 2026 的第一作者论文。",
@@ -118,7 +129,8 @@ const content: Record<Locale, PortfolioContent> = {
       },
       {
         id: "urban-integrated-energy",
-        title: "城市综合能源系统配置",
+        title: "城市综合能源系统优化配置与后评价研究",
+        role: "核心成员",
         summary: "面向电—气—热耦合系统的多目标优化与评价。",
         description:
           "参与电—气—热耦合系统建模，应用 NSGA-II 求解兼顾经济成本、环境排放与电网可靠性的 Pareto 最优方案。\n\n构建动态 FAHP-EWM-TOPSIS 多准则评价框架，对六种候选园区方案开展仿真验证，并协助撰写论文。",
@@ -128,6 +140,7 @@ const content: Record<Locale, PortfolioContent> = {
       {
         id: "safety-guard",
         title: "安全卫士",
+        role: "团队负责人",
         summary: "基于大数据的高空与有限空间作业安全防护装置。",
         description:
           "负责技术方案设计、产品开发、申报材料与路演。部署 YOLOv8 实现个人防护装备检测和姿态估计，并集成边—云—端链路处理流式数据。\n\n项目获得第三届“湘新力杯”电力创新设计竞赛三等奖（2024 年 8 月）。",
@@ -137,6 +150,7 @@ const content: Record<Locale, PortfolioContent> = {
       {
         id: "smart-charging",
         title: "智能充电：让电动汽车拥有智慧大脑",
+        role: "核心成员",
         summary: "基于 DDQN 的充电调度与充电控制器硬件开发。",
         description:
           "参与基于 DDQN 的充电调度开发，工作涉及状态与动作空间、奖励函数以及目标值更新。\n\n开发并调试充电控制器和充电桩硬件，通过系统联调开展主动功能、测量反馈与电气保护验证。",
@@ -146,6 +160,7 @@ const content: Record<Locale, PortfolioContent> = {
       {
         id: "grid-planning-course-design",
         title: "电网规划课程设计",
+        role: "个人课程设计",
         summary: "Newton-Raphson 潮流计算、短路分析与满足 N-1 要求的扩建规划。",
         description:
           "开展 Newton-Raphson 潮流分析与独立的短路计算，评估无功补偿和变压器分接头调整对电压的改善效果。\n\n使用 PSASP 验证电网规划备选方案，提出满足 N-1 故障校验要求的扩建方案。",
@@ -155,6 +170,7 @@ const content: Record<Locale, PortfolioContent> = {
       {
         id: "intelligent-cleaning-robot",
         title: "智能清扫机器人",
+        role: "核心成员",
         summary: "语音交互、磁力清扫装置与软硬件系统集成。",
         description:
           "作为核心成员，编写语音交互模块程序，制作磁力清扫装置，并协助软硬件系统集成与测试。\n\n负责项目材料归档与文档管理，保障全过程可追溯。项目获得 2025 年第八届中国高校智能机器人创意大赛二等奖。",
@@ -167,10 +183,10 @@ const content: Record<Locale, PortfolioContent> = {
         title:
           "Research on Short-Term Power Interval Prediction for Wind Power Based on JSD-Guided DIQR and CNN-BiGRU",
         authors: "Zan Xiao （第一作者）, et al.",
-        venue: "Electric Power Systems Research — 修改后重投",
+        venue: "Electric Power Systems Research",
         date: "",
         note: "ACPEE 2026 论文的扩展期刊稿。",
-        status: "submitted",
+        status: "published",
       },
       {
         title:
@@ -206,6 +222,7 @@ const content: Record<Locale, PortfolioContent> = {
     ],
     experience: [
       {
+        kind: "research",
         company: "长沙理工大学",
         role: "科研助理 — 综合能源系统可靠性",
         period: "01.2026 – 至今",
@@ -214,6 +231,7 @@ const content: Record<Locale, PortfolioContent> = {
         skills: ["MATLAB/Simulink", "Python", "Monte Carlo", "可靠性"],
       },
       {
+        kind: "research",
         company: "长沙理工大学",
         role: "科研助理 — 绿电园区负荷预测",
         period: "11.2025 – 至今",
@@ -222,6 +240,7 @@ const content: Record<Locale, PortfolioContent> = {
         skills: ["Python", "时间序列", "数据预处理", "预测"],
       },
       {
+        kind: "internship",
         company: "中国电力工程顾问集团中南电力设计院",
         role: "电力系统规划设计实习生",
         period: "07.2026 – 09.2026",
@@ -230,6 +249,7 @@ const content: Record<Locale, PortfolioContent> = {
         skills: ["PSASP", "电网规划", "潮流计算"],
       },
       {
+        kind: "internship",
         company: "长沙电力设计院",
         role: "电力设计助理",
         period: "07.2025 – 08.2025",
@@ -282,6 +302,38 @@ const content: Record<Locale, PortfolioContent> = {
       { id: "origin", label: "Origin" },
       { id: "psasp", label: "PSASP" },
       { id: "office", label: "Microsoft Office" },
+    ],
+    activities: [
+      {
+        id: "class-monitor",
+        role: "电气工程及其自动化专业 2023 级 01 班班长",
+        organization: "长沙理工大学",
+        period: "09.2023 – 至今",
+      },
+      {
+        id: "renewable-energy-society",
+        role: "正式会员",
+        organization: "中国可再生能源学会",
+        period: "06.2025 – 06.2027",
+      },
+      {
+        id: "social-practice",
+        role: "红色传承访谈社会实践团队成员",
+        organization: "长沙理工大学",
+        period: "01.2024 – 02.2024",
+      },
+      {
+        id: "student-union",
+        role: "学生会科技部副部长",
+        organization: "长沙理工大学国际工学院",
+        period: "09.2023 – 05.2025",
+      },
+      {
+        id: "yitu-technology",
+        role: "壹图科技小组成员",
+        organization: "长沙理工大学国际工学院",
+        period: "09.2023 – 05.2025",
+      },
     ],
     awards: [
       {
@@ -362,6 +414,7 @@ const content: Record<Locale, PortfolioContent> = {
       },
       {
         title: "软件著作权：用户数据安全管理系统 V1.0",
+        kind: "copyright",
         date: "",
         detail: "登记号：2024SR0946198。",
       },
@@ -369,12 +422,12 @@ const content: Record<Locale, PortfolioContent> = {
   },
   en: {
     summary:
-      "Final-year electrical engineering student seeking research assistant and engineering roles in power systems, renewable energy and applied AI.",
+      "Final-year electrical engineering student interested in AI research broadly and AI–electrical engineering interdisciplinary research.",
     about: [
-      "I'm Zan Xiao, a final-year electrical engineering and automation student at Changsha University of Science and Technology. I am looking for a research assistant position or a graduate engineering role where power systems, renewable energy and data-driven methods meet.",
-      "My research focuses on wind power interval forecasting and reliability assessment of integrated energy systems under extreme weather. I have published a first-author paper at ACPEE 2026, with an extended journal version revised and resubmitted to Electric Power Systems Research, and I currently assist on two funded research projects at CSUST.",
-      "Alongside research, I build software that makes engineering work more reproducible: a [LangGraph resume–job matching workbench](https://github.com/xz1028/resume-mass-apply), a [Function Calling task agent](https://github.com/xz1028/todo-agent-xiaoming), and analysis workflows in Python, SQL and MATLAB/Simulink.",
-      "I value clear documentation, careful experiments and tools that can be handed to someone else. My [English CV](/ZX-CV.pdf) has the full background; this site is a shorter, navigable version of it.",
+      "I am Zan Xiao, a final-year Electrical Engineering and Automation student at Changsha University of Science and Technology. My primary interest is AI broadly—both AI-focused research directions, including but not limited to recursive self-improvement (RSI) as one example, and AI–electrical engineering interdisciplinary research.",
+      "My research focuses on deep learning-driven short-term wind power interval forecasting and reliability assessment of integrated energy systems under extreme weather. In wind forecasting, I combine JSD-guided DIQR with CNN-BiGRU. I have a first-author paper at ACPEE 2026, and a paper titled *Research on Short-Term Power Interval Prediction for Wind Power Based on JSD-Guided DIQR and CNN-BiGRU* published in *Electric Power Systems Research*. I currently contribute to two funded projects at CSUST.",
+      "Alongside research, I build AI-assisted engineering software for reproducible, hand-off-ready workflows, including a [LangGraph resume–job matching workbench](https://github.com/xz1028/resume-mass-apply), a [Function Calling task agent](https://github.com/xz1028/todo-agent-xiaoming), and Python/SQL/MATLAB/Simulink analysis workflows.",
+      "I value clear documentation, careful experiments, reproducible evaluation, and tools others can extend. My [English CV](/ZX-CV.pdf) has the full background; this site is a shorter, navigable version.",
     ],
     directions: [
       {
@@ -406,6 +459,7 @@ const content: Record<Locale, PortfolioContent> = {
       {
         id: "resume-mass-apply",
         title: "Resume–job matching workbench",
+        role: "Personal project",
         summary:
           "A FastAPI and Vue 3 workbench that scores resumes against job descriptions with LangGraph.",
         description:
@@ -417,6 +471,7 @@ const content: Record<Locale, PortfolioContent> = {
       {
         id: "todo-agent-xiaoming",
         title: "Xiaoming task agent",
+        role: "Open-source challenge extension",
         summary:
           "An open-source challenge extension turning natural language into task operations.",
         description:
@@ -433,7 +488,9 @@ const content: Record<Locale, PortfolioContent> = {
       },
       {
         id: "wind-power-forecasting",
-        title: "Wind power smart measurement",
+        title:
+          "Wind Power Smart Measurement: A CNN-BiGRU-Attention-Based Method and System for Wind Power Forecasting",
+        role: "Team leader",
         summary:
           "A CNN-BiGRU-Attention method and system for wind power forecasting.",
         description:
@@ -443,7 +500,9 @@ const content: Record<Locale, PortfolioContent> = {
       },
       {
         id: "urban-integrated-energy",
-        title: "Urban integrated energy system configuration",
+        title:
+          "Research on Optimal Configuration and Post-Evaluation of Urban Integrated Energy Systems",
+        role: "Core member",
         summary:
           "Multi-objective optimisation and evaluation for an electricity-gas-heat coupled system.",
         description:
@@ -454,6 +513,7 @@ const content: Record<Locale, PortfolioContent> = {
       {
         id: "safety-guard",
         title: "Safety Guard",
+        role: "Team leader",
         summary:
           "A big-data-based safety protector for high-altitude and confined-space operations.",
         description:
@@ -464,6 +524,7 @@ const content: Record<Locale, PortfolioContent> = {
       {
         id: "smart-charging",
         title: "Smart charging: an EV with a smart brain",
+        role: "Core member",
         summary:
           "DDQN-based charging dispatch and charging-controller hardware development.",
         description:
@@ -474,6 +535,7 @@ const content: Record<Locale, PortfolioContent> = {
       {
         id: "grid-planning-course-design",
         title: "Power grid planning course design",
+        role: "Individual course design",
         summary:
           "Newton-Raphson power flow, short-circuit analysis and N-1 expansion planning.",
         description:
@@ -484,6 +546,7 @@ const content: Record<Locale, PortfolioContent> = {
       {
         id: "intelligent-cleaning-robot",
         title: "Intelligent cleaning robot",
+        role: "Core member",
         summary:
           "Voice interaction, a magnetic sweeping device and hardware-software integration.",
         description:
@@ -502,10 +565,10 @@ const content: Record<Locale, PortfolioContent> = {
         title:
           "Research on Short-Term Power Interval Prediction for Wind Power Based on JSD-Guided DIQR and CNN-BiGRU",
         authors: "Zan Xiao (1st author), et al.",
-        venue: "Electric Power Systems Research — revised and resubmitted",
+        venue: "Electric Power Systems Research",
         date: "",
         note: "Extended journal version of the ACPEE 2026 work.",
-        status: "submitted",
+        status: "published",
       },
       {
         title:
@@ -540,6 +603,7 @@ const content: Record<Locale, PortfolioContent> = {
     ],
     experience: [
       {
+        kind: "research",
         company: "Changsha University of Science and Technology",
         role: "Research Assistant — integrated energy system reliability",
         period: "01.2026 – present",
@@ -548,6 +612,7 @@ const content: Record<Locale, PortfolioContent> = {
         skills: ["MATLAB/Simulink", "Python", "Monte Carlo", "Reliability"],
       },
       {
+        kind: "research",
         company: "Changsha University of Science and Technology",
         role: "Research Assistant — load forecasting for green power parks",
         period: "11.2025 – present",
@@ -556,6 +621,7 @@ const content: Record<Locale, PortfolioContent> = {
         skills: ["Python", "Time series", "Data preprocessing", "Forecasting"],
       },
       {
+        kind: "internship",
         company: "Central Southern China Electric Power Design Institute",
         role: "Power System Planning and Design Intern",
         period: "07.2026 – 09.2026",
@@ -564,6 +630,7 @@ const content: Record<Locale, PortfolioContent> = {
         skills: ["PSASP", "Grid planning", "Power flow"],
       },
       {
+        kind: "internship",
         company: "Changsha Electric Power Design Institute",
         role: "Power Design Assistant",
         period: "07.2025 – 08.2025",
@@ -617,6 +684,38 @@ const content: Record<Locale, PortfolioContent> = {
       { id: "origin", label: "Origin" },
       { id: "psasp", label: "PSASP" },
       { id: "office", label: "Microsoft Office" },
+    ],
+    activities: [
+      {
+        id: "class-monitor",
+        role: "Monitor of Class 01, Grade 2023, Electrical Engineering and Automation Major",
+        organization: "Changsha University of Science and Technology",
+        period: "09.2023 – present",
+      },
+      {
+        id: "renewable-energy-society",
+        role: "Formal member",
+        organization: "China Renewable Energy Society",
+        period: "06.2025 – 06.2027",
+      },
+      {
+        id: "social-practice",
+        role: "Member, Social Practice Team for Revolutionary Legacy Interviews",
+        organization: "Changsha University of Science and Technology",
+        period: "01.2024 – 02.2024",
+      },
+      {
+        id: "student-union",
+        role: "Vice Director of Tech Dept., Student Union",
+        organization: "Institute of International Engineering, CSUST",
+        period: "09.2023 – 05.2025",
+      },
+      {
+        id: "yitu-technology",
+        role: "Member, Yitu Technology Group",
+        organization: "International Institute of Engineering, CSUST",
+        period: "09.2023 – 05.2025",
+      },
     ],
     awards: [
       {
@@ -711,6 +810,7 @@ const content: Record<Locale, PortfolioContent> = {
       },
       {
         title: "Software copyright: User Data Security Management System V1.0",
+        kind: "copyright",
         date: "",
         detail: "Registration No. 2024SR0946198.",
       },

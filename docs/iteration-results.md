@@ -153,3 +153,11 @@ CI已配置main推送和PR触发；本地结果不代表远端CI成功，远端�
 修改范围：`src/i18n/toolkit.ts`与用例、`content.ts`的技能模型、`dictionaries.ts`分组文案、`src/components/localized/technical-toolkit.tsx`、生成图标组件、现有技能入口与局部样式，以及图标来源/许可、生成脚本与维护文档。未改动ZX动效或其他页面结构。
 
 验证：24个测试文件84项通过；构建、构建后类型检查和定向Lint通过。实际浏览器显示5个中英分组、23个图标；英文浅色/深色与中文均检查，320/390/640/768/1440宽度无横向溢出、无图标徽章裁切，手机下正常换行。预览已刷新并定位到 `#skills`。远端CI状态以本次提交的Actions结果为准。
+
+## Content revision — 2026-12-04
+
+User requested and approved: eight numbered homepage sections, the supplied new About copy, all CV projects, explicit internship labels, selected awards, five leadership/extra-curricular activities, and removal of homepage notes. Homepage now shows About & Education, Selected projects, Publications, Research and intern experience, Tech stack, SELECTED AWARDS & HONORS, LEADERSHIP & EXTRA-CURRICULAR ACTIVITIES, and Let's connect. All eight project contributions are expanded, with CV roles retained. Fifteen awards and the software copyright remain, with the copyright labeled separately as another output. Notes are removed from the homepage and primary navigation; existing note URLs remain available.
+
+The user's new About confirms the EPSR article as published, overriding the older PDF's revised/resubmitted status for website content. Both locales and shared publication data use published; unknown date, DOI and volume/pages are left unset. The supplied PDF is preserved byte-for-byte and still contains the older status. RSI is described as an interest, without inventing research experience.
+
+Files: localized home/career pages, section/navigation components, bilingual content/dictionaries, shared career publication data, scoped CSS, and homepage/publication regression checks. Validation: recorded in the external task state after running the checks. Scroll-driven compact introduction is a separate follow-up commit.

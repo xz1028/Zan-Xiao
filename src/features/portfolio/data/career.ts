@@ -18,7 +18,7 @@ export const RA_HIGHLIGHTS = [
   {
     title: "Published research output",
     detail:
-      "First-author paper at ACPEE 2026 (Ei Compendex & Scopus); an extended journal version has been revised and resubmitted to Electric Power Systems Research.",
+      "First-author paper at ACPEE 2026 (Ei Compendex & Scopus); an extended journal paper is published in Electric Power Systems Research.",
   },
   {
     title: "Funded research experience",
@@ -82,9 +82,9 @@ export const PUBLICATIONS: {
     title:
       "Research on Short-Term Power Interval Prediction for Wind Power Based on JSD-Guided DIQR and CNN-BiGRU",
     authors: "Zan Xiao (1st author), et al.",
-    venue: "Electric Power Systems Research — revised and resubmitted",
+    venue: "Electric Power Systems Research",
     date: "",
-    status: "submitted",
+    status: "published",
     url: undefined,
     note: "Extended journal version of the ACPEE 2026 work.",
   },

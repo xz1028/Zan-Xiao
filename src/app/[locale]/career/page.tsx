@@ -3,10 +3,12 @@ import { pageLocale, pageMetadata, type LocaleParams } from "@/i18n/page"
 
 import {
   About,
+  Awards,
   CvLink,
-  Education,
   Experience,
+  Leadership,
   Projects,
+  TechStack,
 } from "@/components/localized/sections"
 
 export async function generateMetadata({ params }: LocaleParams) {
@@ -22,10 +24,12 @@ export default async function Career({ params }: LocaleParams) {
         <h1>{d.sections.careerTitle}</h1>
         <CvLink locale={locale} />
       </header>
-      <Experience locale={locale} />
-      <Education locale={locale} />
-      <Projects locale={locale} all />
       <About locale={locale} />
+      <Projects locale={locale} all />
+      <Experience locale={locale} />
+      <TechStack locale={locale} />
+      <Awards locale={locale} />
+      <Leadership locale={locale} />
     </>
   )
 }

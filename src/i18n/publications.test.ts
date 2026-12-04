@@ -32,19 +32,18 @@ describe("publication groups", () => {
   })
 
   it.each(["zh", "en"] as const)(
-    "keeps the revised journal submission out of published work in %s",
+    "reflects the user's updated publication status without inventing bibliographic details in %s",
     (locale) => {
       const groups = getPublicationGroups(getContent(locale).publications)
       expect(groups.map(({ status, items }) => [status, items.length])).toEqual(
-        [
-          ["published", 3],
-          ["submitted", 1],
-        ]
+        [["published", 4]]
       )
-      expect(groups[1].items[0].venue).toContain(
-        "Electric Power Systems Research"
+      const journal = groups[0].items.find(
+        (p) => p.venue === "Electric Power Systems Research"
       )
-      expect(groups[1].items[0].date).toBe("")
+      expect(journal).toBeDefined()
+      expect(journal?.date).toBe("")
+      expect(journal?.url).toBeUndefined()
     }
   )
 })

@@ -49,21 +49,19 @@ export function Navigation() {
         className="zx-nav"
         data-open={open}
       >
-        {(["home", "research", "career", "blog", "contact"] as const).map(
-          (key) => {
-            const href = `/${locale}${key === "home" ? "" : `/${key}`}`
-            return (
-              <a
-                key={key}
-                href={href}
-                aria-current={pathname === href ? "page" : undefined}
-                onClick={() => setOpen(false)}
-              >
-                {d.nav[key]}
-              </a>
-            )
-          }
-        )}
+        {(["home", "research", "career", "contact"] as const).map((key) => {
+          const href = `/${locale}${key === "home" ? "" : `/${key}`}`
+          return (
+            <a
+              key={key}
+              href={href}
+              aria-current={pathname === href ? "page" : undefined}
+              onClick={() => setOpen(false)}
+            >
+              {d.nav[key]}
+            </a>
+          )
+        })}
       </nav>
     </div>
   )

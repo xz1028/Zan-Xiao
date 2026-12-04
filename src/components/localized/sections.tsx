@@ -74,7 +74,7 @@ export function Tags({ values }: { values: string[] }) {
 }
 export function Projects({
   locale,
-  all = false,
+  all = true,
 }: {
   locale: Locale
   all?: boolean
@@ -82,11 +82,7 @@ export function Projects({
   const d = getDictionary(locale),
     c = getContent(locale)
   return (
-    <Section
-      id="projects"
-      title={all ? d.sections.allProjects : d.sections.projects}
-      number="02"
-    >
+    <Section id="projects" title={d.sections.projects} number="02">
       <div className="zx-projects">
         {getDisplayedProjects(c.projects, all).map((p, i) => (
           <article className="zx-project" key={p.id}>
@@ -95,16 +91,17 @@ export function Projects({
               <span>{p.period}</span>
             </div>
             <h3>{p.title}</h3>
+            <strong className="zx-project-role">{p.role}</strong>
             <p>{p.summary}</p>
             <Tags values={p.skills} />
-            <details open={all || i < 2}>
-              <summary>{d.sections.details}</summary>
+            <div className="zx-project-contribution">
+              <h4>{d.sections.details}</h4>
               <p className="zx-preline">
                 {p.description
                   .replace(/\[(Source|源码)\]\([^)]*\)/g, "")
                   .trim()}
               </p>
-            </details>
+            </div>
             {p.link && (
               <a
                 className="zx-text-link"
@@ -183,8 +180,15 @@ export function Experience({ locale }: { locale: Locale }) {
     <Section id="experience" title={d.sections.experience} number="04">
       <div className="zx-timeline">
         {c.experience.map((p) => (
-          <article key={p.role}>
-            <div className="zx-project-meta">{p.period}</div>
+          <article key={p.role} data-experience-kind={p.kind}>
+            <div className="zx-project-meta">
+              <span className="zx-experience-label">
+                {p.kind === "internship"
+                  ? d.sections.internshipExperience
+                  : d.sections.researchExperience}
+              </span>
+              <span>{p.period}</span>
+            </div>
             <h3>{p.role}</h3>
             <strong>{p.company}</strong>
             <p className="zx-preline">{p.description}</p>
@@ -195,60 +199,96 @@ export function Experience({ locale }: { locale: Locale }) {
     </Section>
   )
 }
-export function Education({ locale }: { locale: Locale }) {
-  const d = getDictionary(locale),
-    c = getContent(locale)
+function EducationContent({ locale }: { locale: Locale }) {
   return (
-    <>
-      <Section id="education" title={d.sections.education} number="05">
-        {c.education.map((p) => (
-          <article key={p.school}>
-            <div className="zx-project-meta">{p.period}</div>
-            <h3>{p.school}</h3>
-            <strong>{p.degree}</strong>
-            <div className="zx-markdown">
-              <Markdown>{p.detail}</Markdown>
-            </div>
-          </article>
-        ))}
-      </Section>
-      <Section id="skills" title={d.sections.skills}>
-        <TechnicalToolkit locale={locale} />
-      </Section>
-    </>
+    <div className="zx-education" id="education">
+      {getContent(locale).education.map((p) => (
+        <article key={p.school}>
+          <div className="zx-project-meta">{p.period}</div>
+          <h3>{p.school}</h3>
+          <strong>{p.degree}</strong>
+          <div className="zx-markdown">
+            <Markdown>{p.detail}</Markdown>
+          </div>
+        </article>
+      ))}
+    </div>
   )
 }
 export function About({ locale }: { locale: Locale }) {
   const d = getDictionary(locale),
     c = getContent(locale)
   return (
-    <>
-      <Section id="about" title={d.sections.about} number="06">
+    <Section id="about" title={d.sections.about} number="01">
+      <div className="zx-about-prose">
         {c.about.map((p, i) => (
           <div key={i}>
             <Markdown>{p}</Markdown>
           </div>
         ))}
-      </Section>
-      {c.awards.length > 0 && (
-        <Section id="honours" title={d.sections.awards}>
-          <details>
-            <summary>
-              {c.awards.length} {d.sections.entries}
-            </summary>
-            <ul className="zx-awards">
-              {c.awards.map((p, i) => (
-                <li key={`${p.title}-${i}`}>
-                  <span className="zx-project-meta">{p.date}</span>
-                  <h3>{p.title}</h3>
-                  {p.detail && <p>{p.detail}</p>}
-                </li>
-              ))}
-            </ul>
-          </details>
-        </Section>
+      </div>
+      <EducationContent locale={locale} />
+    </Section>
+  )
+}
+export function TechStack({ locale }: { locale: Locale }) {
+  return (
+    <Section
+      id="skills"
+      title={getDictionary(locale).sections.skills}
+      number="05"
+    >
+      <TechnicalToolkit locale={locale} />
+    </Section>
+  )
+}
+export function Awards({ locale }: { locale: Locale }) {
+  const d = getDictionary(locale),
+    c = getContent(locale)
+  if (!c.awards.length) return null
+  const awards = c.awards.filter((p) => p.kind !== "copyright")
+  const outputs = c.awards.filter((p) => p.kind === "copyright")
+  return (
+    <Section id="honours" title={d.sections.awards} number="06">
+      <ul className="zx-awards">
+        {awards.map((p, i) => (
+          <li key={`${p.title}-${i}`}>
+            <span className="zx-project-meta">{p.date}</span>
+            <h3>{p.title}</h3>
+            {p.detail && <p>{p.detail}</p>}
+          </li>
+        ))}
+      </ul>
+      {outputs.length > 0 && (
+        <div className="zx-other-outputs">
+          <h3>{d.sections.otherOutputs}</h3>
+          {outputs.map((p) => (
+            <div key={p.title}>
+              <h4>{p.title}</h4>
+              <p>{p.detail}</p>
+            </div>
+          ))}
+        </div>
       )}
-    </>
+    </Section>
+  )
+}
+export function Leadership({ locale }: { locale: Locale }) {
+  const d = getDictionary(locale),
+    c = getContent(locale)
+  if (!c.activities.length) return null
+  return (
+    <Section id="leadership" title={d.sections.leadership} number="07">
+      <ul className="zx-activities">
+        {c.activities.map((p) => (
+          <li key={p.id} data-activity-id={p.id}>
+            <span className="zx-project-meta">{p.period}</span>
+            <h3>{p.role}</h3>
+            <p>{p.organization}</p>
+          </li>
+        ))}
+      </ul>
+    </Section>
   )
 }
 export function Contact({ locale }: { locale: Locale }) {

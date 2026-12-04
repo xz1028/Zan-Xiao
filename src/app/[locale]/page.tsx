@@ -1,18 +1,16 @@
 import { getDictionary } from "@/i18n/dictionaries"
 import { pageLocale, pageMetadata, type LocaleParams } from "@/i18n/page"
-import { getPosts } from "@/i18n/posts"
 
-import { BlogList } from "@/components/localized/blog"
 import {
   About,
+  Awards,
   Contact,
   CvLink,
-  Directions,
-  Education,
   Experience,
+  Leadership,
   Projects,
   Publications,
-  Section,
+  TechStack,
 } from "@/components/localized/sections"
 import { AnxMarkSolid } from "@/features/portfolio/components/anx-mark-solid"
 import { CONTACT } from "@/features/portfolio/data/career"
@@ -52,18 +50,13 @@ export default async function Home({ params }: LocaleParams) {
           </div>
         </div>
       </section>
-      <Directions locale={locale} />
+      <About locale={locale} />
       <Projects locale={locale} />
       <Publications locale={locale} />
       <Experience locale={locale} />
-      <Education locale={locale} />
-      <About locale={locale} />
-      <Section id="notes" title={d.sections.notes} number="07">
-        <BlogList locale={locale} posts={getPosts(locale).slice(0, 3)} />
-        <a className="zx-text-link" href={`/${locale}/blog`}>
-          {d.nav.blog} ↗
-        </a>
-      </Section>
+      <TechStack locale={locale} />
+      <Awards locale={locale} />
+      <Leadership locale={locale} />
       <Contact locale={locale} />
     </>
   )
