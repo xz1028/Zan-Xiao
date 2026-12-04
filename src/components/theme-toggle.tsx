@@ -32,6 +32,15 @@ export function ThemeToggle() {
         aria-label={d.theme.label}
         value={mounted ? (theme ?? "system") : "system"}
         disabled={!mounted}
+        onPointerDown={(event) => {
+          event.currentTarget.dataset.pointerFocus = "true"
+        }}
+        onBlur={(event) => {
+          delete event.currentTarget.dataset.pointerFocus
+        }}
+        onKeyDown={(event) => {
+          delete event.currentTarget.dataset.pointerFocus
+        }}
         onChange={(event) => setTheme(event.target.value)}
       >
         {(["light", "dark", "system"] as const).map((mode) => (
