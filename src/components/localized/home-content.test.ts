@@ -38,6 +38,7 @@ it.each(["en", "zh"] as const)(
       "leadership",
       "contact",
     ])
+    expect((html.match(/aria-expanded="true"/g) || []).length).toBe(8)
     expect(html).not.toContain('id="notes"')
     expect(
       (html.match(/data-experience-kind="internship"/g) || []).length

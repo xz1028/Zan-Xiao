@@ -8,34 +8,33 @@ import { CV } from "@/config/contact"
 import { Markdown } from "@/components/markdown"
 import { CONTACT } from "@/features/portfolio/data/career"
 
+import { CollapsibleSection } from "./collapsible-section"
 import { TechnicalToolkit } from "./technical-toolkit"
 
 export function Section({
+  locale,
   id,
   title,
   number,
   children,
 }: {
+  locale: Locale
   id: string
   title: string
   number?: string
   children: React.ReactNode
 }) {
+  const d = getDictionary(locale)
   return (
-    <section className="zx-section" id={id}>
-      <header className="zx-section-heading">
-        {number && (
-          <span className="zx-index" aria-hidden>
-            {number}
-          </span>
-        )}
-        <h2>{title}</h2>
-        <a className="zx-anchor" href={`#${id}`} aria-label={title}>
-          ↗
-        </a>
-      </header>
-      <div className="zx-section-content">{children}</div>
-    </section>
+    <CollapsibleSection
+      id={id}
+      title={title}
+      number={number}
+      collapseLabel={d.actions.collapseSection}
+      expandLabel={d.actions.expandSection}
+    >
+      {children}
+    </CollapsibleSection>
   )
 }
 export function CvLink({ locale }: { locale: Locale }) {
@@ -49,7 +48,12 @@ export function Directions({ locale }: { locale: Locale }) {
   const d = getDictionary(locale),
     c = getContent(locale)
   return (
-    <Section id="research" title={d.sections.directions} number="01">
+    <Section
+      locale={locale}
+      id="research"
+      title={d.sections.directions}
+      number="01"
+    >
       <div className="zx-direction-grid">
         {c.directions.map((item, i) => (
           <article key={item.title}>
@@ -82,7 +86,12 @@ export function Projects({
   const d = getDictionary(locale),
     c = getContent(locale)
   return (
-    <Section id="projects" title={d.sections.projects} number="02">
+    <Section
+      locale={locale}
+      id="projects"
+      title={d.sections.projects}
+      number="02"
+    >
       <div className="zx-projects">
         {getDisplayedProjects(c.projects, all).map((p, i) => (
           <article className="zx-project" key={p.id}>
@@ -127,7 +136,12 @@ export function Publications({ locale }: { locale: Locale }) {
   const d = getDictionary(locale),
     c = getContent(locale)
   return (
-    <Section id="publications" title={d.sections.publications} number="03">
+    <Section
+      locale={locale}
+      id="publications"
+      title={d.sections.publications}
+      number="03"
+    >
       {getPublicationGroups(c.publications).map((group) => (
         <div className="zx-paper-group" key={group.status}>
           <h3 className="zx-group-title">
@@ -177,7 +191,12 @@ export function Experience({ locale }: { locale: Locale }) {
   const d = getDictionary(locale),
     c = getContent(locale)
   return (
-    <Section id="experience" title={d.sections.experience} number="04">
+    <Section
+      locale={locale}
+      id="experience"
+      title={d.sections.experience}
+      number="04"
+    >
       <div className="zx-timeline">
         {c.experience.map((p) => (
           <article key={p.role} data-experience-kind={p.kind}>
@@ -219,7 +238,7 @@ export function About({ locale }: { locale: Locale }) {
   const d = getDictionary(locale),
     c = getContent(locale)
   return (
-    <Section id="about" title={d.sections.about} number="01">
+    <Section locale={locale} id="about" title={d.sections.about} number="01">
       <div className="zx-about-prose">
         {c.about.map((p, i) => (
           <div key={i}>
@@ -234,6 +253,7 @@ export function About({ locale }: { locale: Locale }) {
 export function TechStack({ locale }: { locale: Locale }) {
   return (
     <Section
+      locale={locale}
       id="skills"
       title={getDictionary(locale).sections.skills}
       number="05"
@@ -249,7 +269,7 @@ export function Awards({ locale }: { locale: Locale }) {
   const awards = c.awards.filter((p) => p.kind !== "copyright")
   const outputs = c.awards.filter((p) => p.kind === "copyright")
   return (
-    <Section id="honours" title={d.sections.awards} number="06">
+    <Section locale={locale} id="honours" title={d.sections.awards} number="06">
       <ul className="zx-awards">
         {awards.map((p, i) => (
           <li key={`${p.title}-${i}`}>
@@ -278,7 +298,12 @@ export function Leadership({ locale }: { locale: Locale }) {
     c = getContent(locale)
   if (!c.activities.length) return null
   return (
-    <Section id="leadership" title={d.sections.leadership} number="07">
+    <Section
+      locale={locale}
+      id="leadership"
+      title={d.sections.leadership}
+      number="07"
+    >
       <ul className="zx-activities">
         {c.activities.map((p) => (
           <li key={p.id} data-activity-id={p.id}>
@@ -294,7 +319,12 @@ export function Leadership({ locale }: { locale: Locale }) {
 export function Contact({ locale }: { locale: Locale }) {
   const d = getDictionary(locale)
   return (
-    <Section id="contact" title={d.sections.contact} number="08">
+    <Section
+      locale={locale}
+      id="contact"
+      title={d.sections.contact}
+      number="08"
+    >
       <p className="zx-contact-lead">{d.sections.contactText}</p>
       <div className="zx-contact-links">
         <a href={`mailto:${CONTACT.email}`}>{CONTACT.email} ↗</a>

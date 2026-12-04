@@ -51,6 +51,8 @@ const en = {
     ],
   },
   actions: {
+    collapseSection: "Collapse section",
+    expandSection: "Expand section",
     cv: "English CV · PDF",
     email: "Email me",
     github: "GitHub",
@@ -171,6 +173,8 @@ const zh: Dictionary = {
     ],
   },
   actions: {
+    collapseSection: "收起栏目",
+    expandSection: "展开栏目",
     cv: "英文简历 · PDF",
     email: "邮件联系",
     github: "GitHub",

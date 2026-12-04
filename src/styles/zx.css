@@ -903,3 +903,41 @@
     display: none;
   }
 }
+
+.zx-section-heading {
+  align-items: center;
+}
+.zx-section-heading h2 {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.zx-section-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border);
+  color: var(--muted-foreground);
+  background: var(--background);
+  cursor: pointer;
+}
+.zx-section-toggle:hover {
+  background: var(--muted);
+  color: var(--foreground);
+}
+.zx-section-toggle svg {
+  transition: transform 150ms ease;
+}
+.zx-section-toggle[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+.zx-section-content[hidden] {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .zx-section-toggle svg {
+    transition: none;
+  }
+}

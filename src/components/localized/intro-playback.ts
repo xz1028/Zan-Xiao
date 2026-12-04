@@ -19,7 +19,7 @@ export function createIntroPlayback({
       timer = setInterval(() => {
         index = (index + 1) % count
         onChange(index)
-      }, 5000)
+      }, 1500)
     },
     pause,
     dispose: pause,
