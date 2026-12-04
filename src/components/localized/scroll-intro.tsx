@@ -78,6 +78,12 @@ export function ScrollIntro({
       element.dataset.enhanced = String(
         !reducedMotion.matches && window.innerHeight >= 700
       )
+      if (
+        element.dataset.enhanced === "true" &&
+        sticky.offsetHeight + headerHeight + 24 > window.innerHeight
+      ) {
+        element.dataset.enhanced = "false"
+      }
       active = -1
       if (element.dataset.enhanced === "true") {
         panels.forEach((panel) => (panel.dataset.active = "false"))
