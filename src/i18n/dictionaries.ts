@@ -30,7 +30,8 @@ const en = {
       "Changsha University of Science and Technology · Expected graduation 2027",
     projects: "Explore projects",
     papers: "Read publications",
-    scrollHint: "Scroll to explore",
+    pauseIntro: "Pause introduction",
+    resumeIntro: "Resume introduction",
     stories: [
       {
         label: "AI interests",
@@ -149,7 +150,8 @@ const zh: Dictionary = {
     detail: "长沙理工大学 · 预计 2027 年毕业",
     projects: "查看项目",
     papers: "查看论文",
-    scrollHint: "向下滚动，继续了解",
+    pauseIntro: "暂停介绍轮播",
+    resumeIntro: "继续介绍轮播",
     stories: [
       {
         label: "AI 兴趣",

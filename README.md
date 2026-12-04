@@ -86,4 +86,4 @@ pnpm check-types
 
 三主题复用 next-themes，默认 system。Motion 全局遵循系统减少动画偏好，滚动 reveal 只应用到屏幕外内容；没有 JavaScript 时正文直接可见。未配置的外部统计不参与首页渲染，字体沿用本地可用资源。
 
-首屏短句由 `src/components/localized/scroll-intro.tsx` 根据页面滚动切换，文案位于双语字典的 `hero.stories`。固定区只在足够高的视口启用；短视口、减少动画偏好或无 JavaScript 时按普通文档流呈现全部短句。巨大 ZX 的几何与交互动效保持。
+首屏短句由 `src/components/localized/auto-intro.tsx` 自动向上轮播，每段停留 5 秒，文案位于双语字典的 `hero.stories`。不需要点击数字或滚动页面，没有固定滚动区域。鼠标停在文字上、手动暂停、离开可见区域或切换后台标签时暂停；减少动画偏好或无 JavaScript 时按普通文档流呈现全部短句。巨大 ZX 的几何与交互动效保持。

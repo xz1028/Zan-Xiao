@@ -173,3 +173,9 @@ Reduced-motion live OS switching was not exercised in the browser; preference ha
 ### Narrow and short viewport correction
 
 A boundary browser check at 320×700 found that the enhanced intro was 677.09px high with a 77px sticky offset, exceeding available height. Enablement now checks the actual enhanced content height plus header and bottom space. When it does not fit, all three panels return to normal flow; this also accounts for longer localized copy. This follow-up is kept as a separate fix commit after the first two pushed revisions.
+
+## Automatic introduction correction — 2026-12-04
+
+The user clarified that the introduction must advance automatically, without clicking 01/02/03. This supersedes the prior scroll-driven behavior. Replaced the scroll position controller and sticky height logic with a five-second playback controller and an upward slide transition. Removed numbered navigation, scroll hints, and the extra scroll runway. Three small noninteractive progress strokes indicate position, with a separate optional pause/resume control.
+
+Playback pauses while the text is hovered, the introduction is offscreen, the document is hidden, or the user pauses it. Reduced-motion preference disables playback and restores all three paragraphs to ordinary reading flow; the same static content is present without JavaScript. No new dependencies or media. All eight sections and their content, PDF, tech stack and animated giant ZX are unchanged. Obsolete scroll-only source and tests are removed from the working tree, retained in Git history. The new timer tests exercise automatic advancement, looping, pause/resume, duplicate-start prevention, cleanup and zero/single-story handling. Actual verification is recorded in the external task state after checking the production preview.
