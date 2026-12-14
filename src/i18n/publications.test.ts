@@ -32,16 +32,19 @@ describe("publication groups", () => {
   })
 
   it.each(["zh", "en"] as const)(
-    "reflects the user's updated publication status without inventing bibliographic details in %s",
+    "keeps the revised and resubmitted EPSR manuscript out of published papers in %s",
     (locale) => {
       const groups = getPublicationGroups(getContent(locale).publications)
       expect(groups.map(({ status, items }) => [status, items.length])).toEqual(
-        [["published", 4]]
+        [
+          ["published", 3],
+          ["submitted", 1],
+        ]
       )
-      const journal = groups[0].items.find(
+      const journal = groups[1].items.find(
         (p) => p.venue === "Electric Power Systems Research"
       )
-      expect(journal).toBeDefined()
+      expect(journal?.note).toContain("Revised and Resubmitted")
       expect(journal?.date).toBe("")
       expect(journal?.url).toBeUndefined()
     }

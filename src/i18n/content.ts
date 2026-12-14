@@ -57,7 +57,7 @@ const content: Record<Locale, PortfolioContent> = {
       "电气工程及其自动化专业本科毕业年级学生，关注广义 AI 研究与 AI–电气工程交叉研究。",
     about: [
       "我是肖赞，目前就读于长沙理工大学电气工程及其自动化专业，处于本科毕业年级。我的主要兴趣是广义的人工智能，既包括 AI 本身的研究方向（例如递归自我改进 RSI，但不限于此），也包括 AI 与电气工程的交叉研究。",
-      "我的研究聚焦于深度学习驱动的短期风电功率区间预测，以及极端天气下综合能源系统的可靠性评估。在风电预测中，我结合 JSD 引导的 DIQR 与 CNN-BiGRU。我已在 ACPEE 2026 发表一篇第一作者论文，并在 *Electric Power Systems Research* 发表题为 *Research on Short-Term Power Interval Prediction for Wind Power Based on JSD-Guided DIQR and CNN-BiGRU* 的论文。目前，我在长沙理工大学参与两项有经费支持的科研项目。",
+      "我的研究聚焦于深度学习驱动的短期风电功率区间预测，以及极端天气下综合能源系统的可靠性评估。在风电预测中，我结合 JSD 引导的 DIQR 与 CNN-BiGRU。我以第一作者身份在 ACPEE 2026 发表了相关论文。投至 *Electric Power Systems Research* 的扩展稿已修回重投。目前，我在长沙理工大学参与两项有经费支持的科研项目。",
       "科研之外，我也开发 AI 辅助工程软件，构建可复现、便于交接的工作流，包括 [LangGraph 简历—岗位匹配工作台](https://github.com/xz1028/resume-mass-apply)、[Function Calling 任务智能体](https://github.com/xz1028/todo-agent-xiaoming)，以及 Python、SQL、MATLAB/Simulink 分析流程。",
       "我重视清晰的文档、严谨的实验、可复现的评估，以及他人能够继续扩展的工具。[英文简历](/ZX-CV.pdf)记录了完整背景，这个网站则提供更精简、便于浏览的呈现。",
       "我计划于 2027 年秋季（2027 Fall）赴香港攻读电气工程（EE）、电气与电子工程（EEE）或相关专业的硕士学位。欢迎就科研、项目合作或相关机会[与我联系](/zh/contact)。",
@@ -186,8 +186,8 @@ const content: Record<Locale, PortfolioContent> = {
         authors: "Zan Xiao （第一作者）, et al.",
         venue: "Electric Power Systems Research",
         date: "",
-        note: "ACPEE 2026 论文的扩展期刊稿。",
-        status: "published",
+        note: "已修回重投（Revised and Resubmitted）· ACPEE 2026 论文的扩展稿。",
+        status: "submitted",
       },
       {
         title:
@@ -426,7 +426,7 @@ const content: Record<Locale, PortfolioContent> = {
       "Final-year electrical engineering student interested in AI research broadly and AI–electrical engineering interdisciplinary research.",
     about: [
       "I am Zan Xiao, a final-year Electrical Engineering and Automation student at Changsha University of Science and Technology. My primary interest is AI broadly—both AI-focused research directions, including but not limited to recursive self-improvement (RSI) as one example, and AI–electrical engineering interdisciplinary research.",
-      "My research focuses on deep learning-driven short-term wind power interval forecasting and reliability assessment of integrated energy systems under extreme weather. In wind forecasting, I combine JSD-guided DIQR with CNN-BiGRU. I have a first-author paper at ACPEE 2026, and a paper titled *Research on Short-Term Power Interval Prediction for Wind Power Based on JSD-Guided DIQR and CNN-BiGRU* published in *Electric Power Systems Research*. I currently contribute to two funded projects at CSUST.",
+      "My research focuses on deep learning-driven short-term wind power interval forecasting and reliability assessment of integrated energy systems under extreme weather. In wind forecasting, I combine JSD-guided DIQR with CNN-BiGRU. I published a first-author paper at ACPEE 2026 and have revised and resubmitted the extended manuscript to *Electric Power Systems Research*. I currently contribute to two funded projects at CSUST.",
       "Alongside research, I build AI-assisted engineering software for reproducible, hand-off-ready workflows, including a [LangGraph resume–job matching workbench](https://github.com/xz1028/resume-mass-apply), a [Function Calling task agent](https://github.com/xz1028/todo-agent-xiaoming), and Python/SQL/MATLAB/Simulink analysis workflows.",
       "I value clear documentation, careful experiments, reproducible evaluation, and tools others can extend. My [English CV](/ZX-CV.pdf) has the full background; this site is a shorter, navigable version.",
       "I plan to pursue a master’s degree in Electrical Engineering (EE), Electrical and Electronic Engineering (EEE), or a related field in Hong Kong starting in Fall 2027. [Get in touch](/en/contact) if you would like to discuss research, projects, or opportunities.",
@@ -569,8 +569,8 @@ const content: Record<Locale, PortfolioContent> = {
         authors: "Zan Xiao (1st author), et al.",
         venue: "Electric Power Systems Research",
         date: "",
-        note: "Extended journal version of the ACPEE 2026 work.",
-        status: "published",
+        note: "Revised and Resubmitted · Extended version of the ACPEE 2026 paper.",
+        status: "submitted",
       },
       {
         title:

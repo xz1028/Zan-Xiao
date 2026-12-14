@@ -16,9 +16,9 @@ export const CAREER_SUMMARY = {
 
 export const RA_HIGHLIGHTS = [
   {
-    title: "Published research output",
+    title: "Research output",
     detail:
-      "First-author paper at ACPEE 2026 (Ei Compendex & Scopus); an extended journal paper is published in Electric Power Systems Research.",
+      "First-author paper at ACPEE 2026 (Ei Compendex & Scopus). The extended manuscript has been revised and resubmitted to Electric Power Systems Research.",
   },
   {
     title: "Funded research experience",
@@ -38,7 +38,7 @@ export const RA_HIGHLIGHTS = [
   {
     title: "Technical communication",
     detail:
-      "Presented at an international conference, co-authored four papers, and writes technical notes on forecasting and agent workflows in English.",
+      "Presented at an international conference, co-authored three published papers and one resubmitted manuscript, and writes technical notes on forecasting and agent workflows in English.",
   },
 ]
 
@@ -84,9 +84,9 @@ export const PUBLICATIONS: {
     authors: "Zan Xiao (1st author), et al.",
     venue: "Electric Power Systems Research",
     date: "",
-    status: "published",
+    status: "submitted",
     url: undefined,
-    note: "Extended journal version of the ACPEE 2026 work.",
+    note: "Revised and Resubmitted · Extended version of the ACPEE 2026 paper.",
   },
   {
     title:

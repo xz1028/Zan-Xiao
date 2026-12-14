@@ -40,7 +40,7 @@ export const metadata: Metadata = {
 }
 
 // 更新这个页面时，同步改这里的日子。
-const LAST_UPDATED = "2026-12-03"
+const LAST_UPDATED = "2026-12-14"
 
 const content = `## Right now
 
@@ -54,7 +54,7 @@ Two recent projects explore practical LLM applications: a [resume–job matching
 
 ### Writing and applications
 
-A first-author paper from the wind power forecasting work was published at ACPEE 2026, and an extended journal version is under revision. I am also organising my project work and preparing for the next stage after graduation in 2027.
+A first-author paper from the wind power forecasting work was published at ACPEE 2026, and the extended manuscript has been revised and resubmitted to Electric Power Systems Research. I am also organising my project work and preparing for the next stage after graduation in 2027.
 
 ## Tools I keep coming back to
 

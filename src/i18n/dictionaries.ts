@@ -92,7 +92,7 @@ const en = {
     phone: "Phone",
     updated: "Updated",
     published: "Published",
-    submitted: "Under review",
+    submitted: "Submitted manuscripts",
     preparation: "In preparation",
     details: "Method and contribution",
     entries: "entries",

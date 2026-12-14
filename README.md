@@ -52,7 +52,7 @@ pnpm dev
 
 2026-12-04：首页按 About & Education、Selected projects、Publications、Research and intern experience、Tech stack、SELECTED AWARDS & HONORS、LEADERSHIP & EXTRA-CURRICULAR ACTIVITIES、Let's connect 排列，展示全部 8 个 CV 项目与 5 项活动。首页及主导航暂不展示笔记，原文章链接保留。
 
-论文状态以用户 2026-12-04 提供的新 About 为准：EPSR 文章标记为已发表，未补造日期或 DOI。下载的原 PDF 仍保留原有“修改后重投”表述，待用户提供更新文件后替换。
+2026-12-14 确认 EPSR 扩展稿已修回重投（Revised and Resubmitted），归入在投稿件，与英文 PDF 一致。已发表论文共 3 篇。
 
 英文简历已替换为 `public/ZX-CV.pdf`，与用户提供的更新版 PDF 字节一致。所有活动下载入口已更新，旧 DOCX 已从工作树移除；基础版 Git 历史保留。下载配置见 `src/config/contact.ts`。
 
